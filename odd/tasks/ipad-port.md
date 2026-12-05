@@ -59,8 +59,18 @@ explicit enable/disable (controller vs. screen play) plus per-button size and po
 - [x] T7 — commit `3790e63d` (touch_pad.m + this doc) on feat/amiibo-support. RDD assess (base
       1ef167f9, committed-only, untracked excluded): risk **medium** (executable_change), 334 lines,
       review_due false (under_budget) → deferred to slice close per ODD medium rule.
-- [ ] T8 — user verifies on the iPad: trust dialog (Settings › General › VPN & Device Management),
-      both games boot, gear toggle works, size/position persist across relaunch, controller hides overlay.
+- [x] T8a — first verification found the pink/magenta screen (both games). Root cause: the packaged
+      shader seed was chain `totk-native-v7-unverified` while the code expects `v8` (commit ae8f4f4d
+      bumped the chain after the seed was prepared) → seed identity rejected at startup → iOS cannot
+      translate during play → 105k+ skipped draws → magenta. Fix: re-ran prepare_shader_seed for
+      v143 (33,272 shaders) and botw160 (21,385), rebuilt both IPAs, pushed both v8 seeds to the
+      device (logs: ~/Games/iPad/push-seeds.log). Also fixed a compile_seed.py tmp-file race
+      (thread id in tmp name) and added a build_ipa.py guard that fails fast on seed/code chain
+      mismatch (commit `4a423b2e`); RDD 4-lens review approved (lineage review-357baea94953a152,
+      acknowledged, authority burned; advisory-only findings: guard fails open if the header define
+      is absent, manifest parsed multiple times).
+- [ ] T8b — user relaunches both games on the iPad: seed unpacks once (~1-2 min first launch), then
+      title screen renders without magenta; gear toggle, size/position edit, controller hide test.
 
 ## Acceptance criteria
 
