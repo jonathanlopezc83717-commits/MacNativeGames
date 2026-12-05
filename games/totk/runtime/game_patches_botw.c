@@ -867,6 +867,7 @@ static float g_uw_wide;
 static _Atomic(uint32_t) g_uw_on;
 static int g_uw_written;   /* the field holds the wide ratio this code wrote (present thread only) */
 static _Atomic int g_uw_effective;   /* the wide ratio stayed in the field from one present to the next: the picture is wide */
+static int g_uw_phone_ran;   /* botw_aspect_phone turned the fill on once; later reports only refresh the shape */
 static float aspect_requested(void) {   /* TOTK's parser (aspect_math.h); "display" is not taken here */
     double a = aspect_parse(getenv("TOTK_ASPECT"));
     if (a < 0) runtime_fail("TOTK_ASPECT must be <w>:<h>, <w>x<h> or a ratio between 0.5 and 8");
@@ -972,16 +973,32 @@ int runtime_aspect_step(void) { return g_uw_main ? (atomic_load(&g_uw_on) ? 2 : 
 /* iPhone (frontend_ios.m reports the drawable once the view is made): the phone fills its screen as Tears of the Kingdom
    does there (aspect_patch.h, user 2026-10-23 "iphone 全屏"): key 4's wide ratio becomes the screen's shape (2.16 on an
    iPhone 14) and is on from the start, so the camera draws that view into the 1280x720 canvas, the present widens it over
-   the screen and the UI is squeezed back to 16:9 (uw_ui_squeeze). No extra memory. A screen not wider than 16:9 (an iPad)
-   keeps the game's 16:9 with bars; TOTK_ASPECT=0 (or 16:9) keeps it everywhere. Mac: the window does not change key 4. */
+   the screen and the UI is squeezed back to 16:9 (uw_ui_squeeze). No extra memory. TOTK_ASPECT=0 (or 16:9) keeps the
+   game's 16:9 at launch everywhere; Mac: the window does not change key 4.
+   Sub-16:9 screens (an iPad, about 4:3 — W1-T4, relaxed from a guard that refused them): safe, the geometry is the
+   wide case's mirror. The camera's projection takes the screen's ratio (botw_aspect_apply, ratio-agnostic), the present
+   stretches the 16:9 canvas over the drawable whatever its shape (nvn_mtl.m present_stretch), and uw_ui_squeeze ->
+   totk_ui_squeeze handles both sides of 16:9 (narrows by ux above it, flattens by uy = 1/f below it), which tests/
+   test_aspect.c's 16:10 band check shows leaves the UI exactly where the pillarboxed picture put it — the same path
+   the Mac's fit step has run at 16:10. The screen's shape is recorded even while TOTK_ASPECT keeps 16:9 at launch:
+   iOS has no window to resize to the wide ratio (runtime_aspect_toggle's resize is Mac-only), so a later toggle-on
+   must draw the screen's shape or the present would distort the picture. */
 /* g_uw_view: the drawable's shape, which may come before the main module is patched (botw_aspect_install takes it then). */
 static void botw_aspect_phone(float a) {
 #if TARGET_OS_IPHONE
     const char *e = getenv("TOTK_ASPECT");
-    if ((e && (!strcmp(e, "0") || !strcmp(e, "16:9"))) || !(a > 16.0f / 9.0f * 1.01f) || a > 8.0f) {
-        fprintf(stderr, "[botw] screen shape %.4f: the game's 16:9%s\n", a, e && *e ? " (TOTK_ASPECT)" : ""); return;
+    if (!(a > 0) || a > 8.0f) {   /* sanity: the drawable's shape, nothing absurd */
+        fprintf(stderr, "[botw] screen shape %.4f: the game's 16:9\n", a); return;
     }
-    g_uw_wide = a; atomic_store(&g_uw_on, 1); botw_aspect_word(1);
+    g_uw_wide = a;
+    if (e && (!strcmp(e, "0") || !strcmp(e, "16:9"))) {
+        fprintf(stderr, "[botw] screen shape %.4f: the game's 16:9 (TOTK_ASPECT)\n", a); return;
+    }
+    /* Fill from the first report only: the drawable reports its shape again when it is rebuilt (the panel's screen-
+       resolution row), and that must not undo a 16:9 chosen with the aspect row in the same session. */
+    if (g_uw_phone_ran) { botw_aspect_word(atomic_load(&g_uw_on)); return; }
+    g_uw_phone_ran = 1;
+    atomic_store(&g_uw_on, 1); botw_aspect_word(1);
     fprintf(stderr, "[botw] full screen: the camera takes the screen's shape %.4f (TOTK_ASPECT=0: 16:9)\n", a);
 #else
     (void)a;

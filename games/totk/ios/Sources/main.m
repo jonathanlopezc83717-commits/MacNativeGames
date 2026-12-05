@@ -16,6 +16,7 @@
 int totk_host_main(int argc, char **argv);
 void runtime_ios_attach_layer(CAMetalLayer *layer, UIView *host);
 void runtime_ios_sync_drawable(UIView *host);
+void fps_overlay_set_hud_mode(int mode);   // fps_overlay.h: restore the panel's HUD mode (0..2)
 static char *host_argv[3];
 static NSString *g_no_game_data;   // set when there is no RomFS image to play from (didFinishLaunching)
 static NSString *g_seed_pack, *g_seed_unpack_to;   // a pushed shader pack to unpack before the game starts (seed_unpack)
@@ -280,6 +281,22 @@ static void audio_observe(void) {
     // the value must be applied here. overwrite=0 keeps devicectl --environment-variables winning when testing from the Mac.
     NSString *lang = [NSUserDefaults.standardUserDefaults stringForKey:@"TOTK_LANG"];
     if (lang.length>0&&lang.length<8) setenv("TOTK_LANG",lang.UTF8String,0);
+    /* Display settings the touch panel saved (touch_pad.m), applied before the game starts. overwrite=0 throughout:
+       a devicectl environment still wins when testing from the Mac. TOTK_RENDER_RES is read when the game module
+       loads. TOTK_ASPECT=0 keeps the game's 16:9 — "0", not "16:9", which BotW's installer parses as a named wide
+       ratio (the camera would take it and the present stretch the picture over the screen); the fill choice leaves
+       the variable unset: the screen's shape. TOTK_IOS_DRAWABLE_H rebuilds the drawable when the view attaches;
+       TOTKHUDMode (HUD_MODE_*) is only restored when the key exists — the default is HUD_MODE_ALL and an absent
+       key must not change it. */
+    NSUserDefaults *panel = NSUserDefaults.standardUserDefaults;
+    NSString *renderRes = [panel stringForKey:@"TOTKRenderRes"];
+    if (renderRes.length>0&&![renderRes isEqualToString:@"Auto"]) setenv("TOTK_RENDER_RES",renderRes.UTF8String,0);
+    if ([panel objectForKey:@"TOTKAspectFill"]&&![panel boolForKey:@"TOTKAspectFill"]) setenv("TOTK_ASPECT","0",0);
+    if ([panel objectForKey:@"TOTKIOSDrawableH"]) {
+        char drawableH[16]; snprintf(drawableH,sizeof drawableH,"%ld",[panel integerForKey:@"TOTKIOSDrawableH"]);
+        setenv("TOTK_IOS_DRAWABLE_H",drawableH,0);
+    }
+    if ([panel objectForKey:@"TOTKHUDMode"]) fps_overlay_set_hud_mode((int)[panel integerForKey:@"TOTKHUDMode"]);
     setenv("TOTK_ROMFS_PATCHES",[res stringByAppendingPathComponent:@"romfs-patches"].fileSystemRepresentation,1);
     setenv("TOTK_ROMFS_PATCHES_OUT",[res stringByAppendingPathComponent:@"romfs-patches-out"].fileSystemRepresentation,1);
     setenv("TOTK_SHARED_FONTS",[res stringByAppendingPathComponent:@"shared-fonts"].fileSystemRepresentation,1);
