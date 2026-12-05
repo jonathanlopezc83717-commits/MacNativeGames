@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compile the verified startup MSL seed into device metallibs and refresh its manifest."""
-import concurrent.futures, hashlib, json, os, shutil, subprocess, sys, tempfile
+import concurrent.futures, hashlib, json, os, shutil, subprocess, sys, tempfile, threading
 from pathlib import Path
 
 # The options of totk_precise_opts() in nvn_mtl.m: the translated shaders need exactly rounded float arithmetic. The
@@ -27,7 +27,7 @@ def main():
         subprocess.run(['xcrun','-sdk',sdk,'metal',*METAL_FLAGS,'-c',str(src),'-o',str(air)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
         subprocess.run(['xcrun','-sdk',sdk,'metallib',str(air),'-o',str(lib)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
         air.unlink()
-        tmp=cache/(key+f'.{os.getpid()}.tmp'); shutil.copyfile(lib,tmp); os.replace(tmp,kept)
+        tmp=cache/(key+f'.{os.getpid()}.{threading.get_ident()}.tmp'); shutil.copyfile(lib,tmp); os.replace(tmp,kept)
     return lib.name,hashlib.sha256(lib.read_bytes()).hexdigest()
   results=[]
   with concurrent.futures.ThreadPoolExecutor(max_workers=min(8,os.cpu_count() or 4)) as pool:

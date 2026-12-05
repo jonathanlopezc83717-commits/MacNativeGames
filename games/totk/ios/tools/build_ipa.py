@@ -121,6 +121,14 @@ def main():
     for lib in ('libopus.a','libvpx.a'): clone(deps/'lib'/lib,gen/'deps/lib'/lib)
     seed_src=tree/f'build/shader-seed/{a.version}'; seed=gen/'totk/shader-seed'
     if not (seed_src/'seed-manifest.json').is_file(): raise RuntimeError(f'missing verified shader seed: {seed_src}')
+    # The app's DMSH_CHAIN must equal the seed's chain: iOS cannot translate during play, so a stale seed
+    # (identity rejected at startup) means a screen of skipped draws (magenta) with no way to recover on device.
+    code_chain=next((l.split('"')[1] for l in (tree/'third_party/d2r_gfx/gfx/nvn/dmsh_chain.h').read_text().splitlines()
+                     if l.startswith('#define DMSH_CHAIN ')), None)
+    seed_chain=json.loads((seed_src/'seed-manifest.json').read_text()).get('chain')
+    if code_chain and seed_chain != code_chain:
+        raise RuntimeError(f'shader seed chain {seed_chain!r} != code chain {code_chain!r}: re-run prepare_shader_seed '
+                           f'(build_app.py step_shaders) for this version before build_ipa.py')
     import hashlib
     source_manifest_hash=hashlib.sha256((seed_src/'seed-manifest.json').read_bytes()).hexdigest()
     reuse_seed=seed_reusable(seed,source_manifest_hash,json.loads((seed_src/'seed-manifest.json').read_text())['files'],sdk_name)
