@@ -40,27 +40,27 @@ explicit enable/disable (controller vs. screen play) plus per-button size and po
 
 ## Checklist
 
-- [ ] T1 — touch_pad.m: enable/disable toggle, size scale (0.6–1.6, ±0.1), edit mode (drag buttons,
+- [x] T1 — touch_pad.m: enable/disable toggle, size scale (0.6–1.6, ±0.1), edit mode (drag buttons,
       persisted per-button offsets), settings panel (gear at top-center), NSUserDefaults persistence,
       Spanish/English labels; controller reveal/hide behavior preserved when enabled.
       Check: `xcrun --sdk iphoneos clang -fsyntax-only -fobjc-arc -target arm64-apple-ios26.0
-      -I games/totk/runtime -I games/totk/ios/Sources games/totk/ios/Sources/touch_pad.m` exits 0.
-- [ ] T2 — rsync repo → both work folders (prepare_work excludes: extracted, rewritten, build, analysis,
-      .venv, tooling, user-data); confirm `ios/tools/build_ipa.py` in the work tree matches the repo.
-- [ ] T3 — build TOTK iOS app: `python3.14 games/totk/ios/tools/build_ipa.py --tree ~/Games/TOTK_build/totk
-      --out ~/Games/iPad/TOTK.app --version v143 --logs ~/Games/TOTK_build/logs --app-name TOTK
-      --bundle-id org.macnativegames.totk --image-outside` (run with cwd=tree as build_app.py does).
-      Check: exit 0, `~/Games/iPad/TOTK.app` + `TOTK-shader-seed/` exist.
-- [ ] T4 — build BotW iOS app: same with `--tree ~/Games/BotW_build/totk --version botw160
-      --app-name BotW --bundle-id org.macnativegames.botw`. Check: exit 0, app + seed exist.
-- [ ] T5 — user adds Apple ID in Xcode (question gate before install).
-- [ ] T6 — install both: `python3.14 games/totk/ios/tools/install_device.py <app> --device "iPad de Jonathan"
-      --game-data <tree>/extracted/<version>/romfs/romfs.bin`. Check: both commands print `installed.`
-- [ ] T7 — work-unit commit(s) of the touch_pad.m feature + this document on the current branch
-      (`feat/amiibo-support`), Conventional Commit, no AI attribution; record hashes here.
-      RDD assess if enabled.
-- [ ] T8 — user verifies on the iPad: game boots, touch controls toggle works, size/position edit
-      persists across relaunch, controller connects and hides the overlay.
+      -I games/totk/runtime -I games/totk/ios/Sources games/totk/ios/Sources/touch_pad.m` exits 0 — PASS.
+- [x] T2 — rsync repo → both work folders (prepare_work excludes: extracted, rewritten, build, analysis,
+      .venv, tooling, user-data); build_ipa.py + touch_pad.m + shader_list in work trees match repo — PASS.
+- [x] T3 — build TOTK iOS app: exit 0 → `~/Games/iPad/TOTK.app` + `TOTK-shader-seed/` (first run hit the
+      60-min tool timeout mid compile_seed at 20,600/33,264; re-run resumed from the
+      `shader-seed.ios-metallibs` cache and finished).
+- [x] T4 — build BotW iOS app: exit 0 → `~/Games/iPad/BotW.app` + `BotW-shader-seed/` — PASS.
+- [x] T5 — user added Apple ID in Xcode; Apple Development certificate created (team WPVF55K688).
+- [x] T6 — TOTK installed (first devicectl attempt hit device-disconnect 4000/4016 while iPad was locked;
+      the app had landed — verified via `devicectl device info apps` — then game data 16/16 parts + seed
+      pushed, DONE). BotW `install_device.py` exit 0, printed `installed.` (15/15 parts, one socket retry
+      recovered; seed pack pushed). Logs: ~/Games/iPad/install-totk.log, install-botw.log, push-data.log.
+- [x] T7 — commit `3790e63d` (touch_pad.m + this doc) on feat/amiibo-support. RDD assess (base
+      1ef167f9, committed-only, untracked excluded): risk **medium** (executable_change), 334 lines,
+      review_due false (under_budget) → deferred to slice close per ODD medium rule.
+- [ ] T8 — user verifies on the iPad: trust dialog (Settings › General › VPN & Device Management),
+      both games boot, gear toggle works, size/position persist across relaunch, controller hides overlay.
 
 ## Acceptance criteria
 
