@@ -22,7 +22,7 @@ typedef struct { CGPoint at; uint64_t bit; NSString *label; CGFloat size; } Touc
 /* Every rect, computed in one place and shared by drawRect: and the touch hit-test. */
 typedef struct {
     CGRect gear;                 // settings gear, top centre, between − and +
-    CGRect panel, rows[10];       // the settings panel and its rows (kPanelRows; 10 at most)
+    CGRect panel, rows[11];       // the settings panel and its rows (kPanelRows; 11 at most)
     CGRect sizeMinus, sizePlus;  // the Tamaño row's stepper
 } TouchLayout;
 enum { kButtonCount = 16 };
@@ -33,14 +33,15 @@ static NSString *const kTouchEnabled = @"TOTKTouchEnabled", *kTouchScale = @"TOT
                   *kAspectFill = @"TOTKAspectFill",     // YES = fill the screen (main.m leaves TOTK_ASPECT unset)
                   *kDrawableH = @"TOTKIOSDrawableH",    // NSNumber: the drawable's height, 0 = native pixels
                   *kRenderRes = @"TOTKRenderRes",       // NSString "<w>x<h>"; the key is absent for Auto
-                  *kHudMode = @"TOTKHUDMode";          // NSNumber: HUD_MODE_* (0 off, 1 all, 2 minimal)
+                  *kHudMode = @"TOTKHUDMode",          // NSNumber: HUD_MODE_* (0 off, 1 all, 2 minimal)
+                  *kIpadMotion = @"TOTK_IPAD_MOTION";   // NSNumber 0/1: feed the iPad's own motion (motion_ios.m)
 
 /* The settings panel's rows. The internal-render row is TOTK only: BotW's iOS scene size is fixed at build time
    (game_patches_botw.c patch_phone_render; TOTK_RENDER_RES has no usable range on iOS), so the row would do nothing. */
 #ifdef GAME_BOTW
-enum { kRowEnable, kRowSize, kRowAspect, kRowScreen, kRowHud, kRowAssign, kRowEdit, kRowReset, kRowClose, kPanelRows };
+enum { kRowEnable, kRowSize, kRowAspect, kRowScreen, kRowHud, kRowMotion, kRowAssign, kRowEdit, kRowReset, kRowClose, kPanelRows };
 #else
-enum { kRowEnable, kRowSize, kRowAspect, kRowScreen, kRowRender, kRowHud, kRowAssign, kRowEdit, kRowReset, kRowClose, kPanelRows };
+enum { kRowEnable, kRowSize, kRowAspect, kRowScreen, kRowRender, kRowHud, kRowMotion, kRowAssign, kRowEdit, kRowReset, kRowClose, kPanelRows };
 #endif
 
 static BOOL english_ui(void) { return [NSLocale.preferredLanguages.firstObject hasPrefix:@"en"]; }   // the same rule as main.m's zh check
@@ -74,6 +75,7 @@ static NSString *binding_label(int i) {
 
 /* main.m / frontend_ios.m: rebuild the drawable from TOTK_IOS_DRAWABLE_H (the aspect follows in runtime_aspect_view). */
 void runtime_ios_sync_drawable(UIView *host);
+int motion_ios_set(int on);   /* motion_ios.m: 1 = the feed is running (0 = off or no device motion) */
 
 /* The value each cycling row shows, from the state itself (the runtime's, not a copy kept here). */
 static NSString *aspect_label(void) {
@@ -320,6 +322,9 @@ static void stick_axes(CGPoint from, CGPoint to, CGFloat radius, int32_t *x, int
 #endif
     else if (CGRectContainsPoint(g.rows[kRowHud], p)) {
         [d setInteger:fps_overlay_toggle_hints() forKey:kHudMode];   // live: the overlay reads the mode every frame
+    } else if (CGRectContainsPoint(g.rows[kRowMotion], p)) {
+        int on = ![d integerForKey:kIpadMotion];
+        [d setInteger:motion_ios_set(on) forKey:kIpadMotion];   // live; 0 persisted where device motion is unavailable
     } else if (CGRectContainsPoint(g.rows[kRowAssign], p)) {
         [self openRemap];
     } else if (CGRectContainsPoint(g.rows[kRowEdit], p)) {
@@ -484,6 +489,9 @@ static void draw_row(NSString *text, CGRect r, NSDictionary *attrs, BOOL right) 
 #endif
     draw_row(@"HUD / Info", g.rows[kRowHud], lab, NO);
     draw_row(hud_label(), g.rows[kRowHud], val, YES);
+    BOOL motionOn = [NSUserDefaults.standardUserDefaults integerForKey:kIpadMotion] != 0;
+    draw_row(en ? @"Motion (iPad)" : @"Movimiento (iPad)", g.rows[kRowMotion], lab, NO);
+    draw_row(motionOn ? (en ? @"ON" : @"Sí") : (en ? @"OFF" : @"No"), g.rows[kRowMotion], val, YES);
     draw_row(en ? @"Assign buttons" : @"Asignar botones", g.rows[kRowAssign], lab, NO);
     draw_row(en ? @"Move buttons" : @"Mover botones", g.rows[kRowEdit], lab, NO);
     draw_row(en ? @"Reset" : @"Reiniciar", g.rows[kRowReset], lab, NO);
