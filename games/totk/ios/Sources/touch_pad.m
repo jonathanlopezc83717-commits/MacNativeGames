@@ -34,7 +34,7 @@ static NSString *const kTouchEnabled = @"TOTKTouchEnabled", *kTouchScale = @"TOT
                   *kDrawableH = @"TOTKIOSDrawableH",    // NSNumber: the drawable's height, 0 = native pixels
                   *kRenderRes = @"TOTKRenderRes",       // NSString "<w>x<h>"; the key is absent for Auto
                   *kHudMode = @"TOTKHUDMode",          // NSNumber: HUD_MODE_* (0 off, 1 all, 2 minimal)
-                  *kIpadMotion = @"TOTK_IPAD_MOTION";   // NSNumber 0/1: feed the iPad's own motion (motion_ios.m)
+                  *kIpadMotion = @"TOTK_IPAD_MOTION";   // NSNumber: gyro source, motion_ios.m (0 off, 1 iPad, 2 Joy-Con R, 3 L, 4 auto)
 
 /* The settings panel's rows. The internal-render row is TOTK only: BotW's iOS scene size is fixed at build time
    (game_patches_botw.c patch_phone_render; TOTK_RENDER_RES has no usable range on iOS), so the row would do nothing. */
@@ -75,7 +75,8 @@ static NSString *binding_label(int i) {
 
 /* main.m / frontend_ios.m: rebuild the drawable from TOTK_IOS_DRAWABLE_H (the aspect follows in runtime_aspect_view). */
 void runtime_ios_sync_drawable(UIView *host);
-int motion_ios_set(int on);   /* motion_ios.m: 1 = the feed is running (0 = off or no device motion) */
+int motion_ios_set(int src);   /* motion_ios.m: the gyro source to persist (0 where the iPad has no device motion) */
+int motion_ios_active(const char **name);   /* motion_ios.m: 0 nothing feeds, 1 the iPad, 2 a controller (*name) */
 
 /* The value each cycling row shows, from the state itself (the runtime's, not a copy kept here). */
 static NSString *aspect_label(void) {
@@ -98,6 +99,22 @@ static NSString *hud_label(void) {
     case HUD_MODE_MINIMAL: return english_ui() ? @"Minimal" : @"Mínimo";
     case HUD_MODE_OFF: return english_ui() ? @"Hidden" : @"Oculto";
     default: return english_ui() ? @"All" : @"Todo";
+    }
+}
+/* The Giroscopio row: the chosen source, and under it what feeds right now. */
+static NSString *motion_label(void) {
+    static NSString *const es[] = {@"No", @"iPad", @"Mando R", @"Mando L", @"Auto"};
+    static NSString *const en[] = {@"Off", @"iPad", @"Controller R", @"Controller L", @"Auto"};
+    NSInteger src = [NSUserDefaults.standardUserDefaults integerForKey:kIpadMotion];
+    return (english_ui() ? en : es)[src >= 0 && src < 5 ? src : 0];
+}
+static NSString *motion_note(void) {
+    if ([NSUserDefaults.standardUserDefaults integerForKey:kIpadMotion] == 0) return @"";
+    const char *name = NULL;
+    switch (motion_ios_active(&name)) {
+    case 2: return [NSString stringWithFormat:english_ui() ? @"using %s" : @"usando %s", name ?: "?"];
+    case 1: return english_ui() ? @"using iPad" : @"usando iPad";
+    default: return english_ui() ? @"no controller with gyro" : @"sin mando con giroscopio";
     }
 }
 #ifndef GAME_BOTW
@@ -146,6 +163,7 @@ static NSString *render_label(void) {
 
 - (void)controllersChanged:(NSNotification *)note {
     BOOL connected = NO;
+    if (panelOpen) dispatch_async(dispatch_get_main_queue(), ^{ [self setNeedsDisplay]; });   // the Giroscopio note, after motion_ios.m re-picks
     for (GCController *controller in GCController.controllers)
         if (controller.extendedGamepad && !([note.name isEqualToString:GCControllerDidDisconnectNotification] && controller == note.object)) connected = YES;
     if (connected == gamepad) return;
@@ -323,8 +341,8 @@ static void stick_axes(CGPoint from, CGPoint to, CGFloat radius, int32_t *x, int
     else if (CGRectContainsPoint(g.rows[kRowHud], p)) {
         [d setInteger:fps_overlay_toggle_hints() forKey:kHudMode];   // live: the overlay reads the mode every frame
     } else if (CGRectContainsPoint(g.rows[kRowMotion], p)) {
-        int on = ![d integerForKey:kIpadMotion];
-        [d setInteger:motion_ios_set(on) forKey:kIpadMotion];   // live; 0 persisted where device motion is unavailable
+        int next = (int)(([d integerForKey:kIpadMotion] + 1) % 5);   // No → iPad → Mando R → Mando L → Auto
+        [d setInteger:motion_ios_set(next) forKey:kIpadMotion];   // live; iPad skipped to 0 where device motion is unavailable
     } else if (CGRectContainsPoint(g.rows[kRowAssign], p)) {
         [self openRemap];
     } else if (CGRectContainsPoint(g.rows[kRowEdit], p)) {
@@ -476,12 +494,12 @@ static void draw_row(NSString *text, CGRect r, NSDictionary *attrs, BOOL right) 
     draw_row(aspect_label(), g.rows[kRowAspect], val, YES);
     draw_row(en ? @"Screen resolution" : @"Resolución de pantalla", g.rows[kRowScreen], lab, NO);
     draw_row(drawable_label(), g.rows[kRowScreen], val, YES);
+    NSDictionary *note = @{NSFontAttributeName: [UIFont systemFontOfSize:12 weight:UIFontWeightMedium],
+                           NSForegroundColorAttributeName: [UIColor colorWithWhite:1 alpha:.45]};
 #ifndef GAME_BOTW
     /* The label like every other row; on the right the size over the restart note — the patch reads TOTK_RENDER_RES
        when the game module loads, so the choice lands at the next launch. */
     draw_row(en ? @"Internal resolution" : @"Resolución interna", g.rows[kRowRender], lab, NO);
-    NSDictionary *note = @{NSFontAttributeName: [UIFont systemFontOfSize:12 weight:UIFontWeightMedium],
-                           NSForegroundColorAttributeName: [UIColor colorWithWhite:1 alpha:.45]};
     CGRect nr = g.rows[kRowRender], top = CGRectMake(CGRectGetMinX(nr), CGRectGetMinY(nr), CGRectGetWidth(nr), CGRectGetHeight(nr) - 16);
     draw_row(render_label(), top, val, YES);
     draw_row(en ? @"on restart" : @"al reiniciar",
@@ -489,9 +507,10 @@ static void draw_row(NSString *text, CGRect r, NSDictionary *attrs, BOOL right) 
 #endif
     draw_row(@"HUD / Info", g.rows[kRowHud], lab, NO);
     draw_row(hud_label(), g.rows[kRowHud], val, YES);
-    BOOL motionOn = [NSUserDefaults.standardUserDefaults integerForKey:kIpadMotion] != 0;
-    draw_row(en ? @"Motion (iPad)" : @"Movimiento (iPad)", g.rows[kRowMotion], lab, NO);
-    draw_row(motionOn ? (en ? @"ON" : @"Sí") : (en ? @"OFF" : @"No"), g.rows[kRowMotion], val, YES);
+    draw_row(en ? @"Gyro" : @"Giroscopio", g.rows[kRowMotion], lab, NO);
+    CGRect mr = g.rows[kRowMotion], mtop = CGRectMake(CGRectGetMinX(mr), CGRectGetMinY(mr), CGRectGetWidth(mr), CGRectGetHeight(mr) - 16);
+    draw_row(motion_label(), mtop, val, YES);
+    draw_row(motion_note(), CGRectMake(CGRectGetMinX(mr), CGRectGetMaxY(mr) - 16, CGRectGetWidth(mr), 16), note, YES);
     draw_row(en ? @"Assign buttons" : @"Asignar botones", g.rows[kRowAssign], lab, NO);
     draw_row(en ? @"Move buttons" : @"Mover botones", g.rows[kRowEdit], lab, NO);
     draw_row(en ? @"Reset" : @"Reiniciar", g.rows[kRowReset], lab, NO);

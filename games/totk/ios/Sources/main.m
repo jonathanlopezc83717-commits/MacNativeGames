@@ -17,7 +17,7 @@ int totk_host_main(int argc, char **argv);
 void runtime_ios_attach_layer(CAMetalLayer *layer, UIView *host);
 void runtime_ios_sync_drawable(UIView *host);
 void fps_overlay_set_hud_mode(int mode);   // fps_overlay.h: restore the panel's HUD mode (0..2)
-int motion_ios_set(int on);                // motion_ios.m: restore the panel's motion feed (1 = running)
+int motion_ios_set(int src);               // motion_ios.m: restore the panel's gyro source (0 off, 1 iPad, 2 R, 3 L, 4 auto)
 static char *host_argv[3];
 static NSString *g_no_game_data;   // set when there is no RomFS image to play from (didFinishLaunching)
 static NSString *g_seed_pack, *g_seed_unpack_to;   // a pushed shader pack to unpack before the game starts (seed_unpack)
@@ -298,7 +298,7 @@ static void audio_observe(void) {
         setenv("TOTK_IOS_DRAWABLE_H",drawableH,0);
     }
     if ([panel objectForKey:@"TOTKHUDMode"]) fps_overlay_set_hud_mode((int)[panel integerForKey:@"TOTKHUDMode"]);
-    if ([panel integerForKey:@"TOTK_IPAD_MOTION"]) [panel setInteger:motion_ios_set(1) forKey:@"TOTK_IPAD_MOTION"];   // live; key corrected to 0 where device motion is unavailable
+    if ([panel integerForKey:@"TOTK_IPAD_MOTION"]) [panel setInteger:motion_ios_set((int)[panel integerForKey:@"TOTK_IPAD_MOTION"]) forKey:@"TOTK_IPAD_MOTION"];   // gyro source, live; iPad corrected to 0 where device motion is unavailable
     setenv("TOTK_ROMFS_PATCHES",[res stringByAppendingPathComponent:@"romfs-patches"].fileSystemRepresentation,1);
     setenv("TOTK_ROMFS_PATCHES_OUT",[res stringByAppendingPathComponent:@"romfs-patches-out"].fileSystemRepresentation,1);
     setenv("TOTK_SHARED_FONTS",[res stringByAppendingPathComponent:@"shared-fonts"].fileSystemRepresentation,1);
