@@ -146,10 +146,17 @@ static int32_t stronger_axis(int32_t a, int32_t b) {
 
 /* Settings the keys change (6: controller type, 7: mouse mode), one word each in a file next to controls.txt
    (TOTK_CONTROLS; a run without it, such as a test, neither reads nor writes them), so they hold for the next launch.
-   setting_read / setting_write are shared with the amiibo.txt path (applet_host.c, key 8). */
+   setting_read / setting_write are shared with the amiibo.txt path (applet_host.c, key 8). The iPad app has no
+   controls.txt (its layout lives in NSUserDefaults): there TOTK_SETTINGS_DIR (the app's Documents, ios/Sources/main.m)
+   holds the files instead. */
 static int setting_path(const char *name, char *out, size_t size) {
     const char *controls = getenv("TOTK_CONTROLS");
-    if (!controls || !*controls) return 0;
+    if (!controls || !*controls) {
+        const char *dir = getenv("TOTK_SETTINGS_DIR");
+        if (!dir || !*dir) return 0;
+        int n = snprintf(out, size, "%s/%s", dir, name);
+        return n > 0 && (size_t)n < size;
+    }
     const char *slash = strrchr(controls, '/');
     int dir = slash ? (int)(slash - controls) : 0;
     int n = slash ? snprintf(out, size, "%.*s/%s", dir, controls, name) : snprintf(out, size, "%s", name);

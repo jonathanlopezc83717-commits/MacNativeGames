@@ -22,7 +22,7 @@ typedef struct { CGPoint at; uint64_t bit; NSString *label; CGFloat size; } Touc
 /* Every rect, computed in one place and shared by drawRect: and the touch hit-test. */
 typedef struct {
     CGRect gear;                 // settings gear, top centre, between − and +
-    CGRect panel, rows[11];       // the settings panel and its rows (kPanelRows; 11 at most)
+    CGRect panel, rows[12];       // the settings panel and its rows (kPanelRows; 12 at most)
     CGRect sizeMinus, sizePlus;  // the Tamaño row's stepper
 } TouchLayout;
 enum { kButtonCount = 16 };
@@ -39,9 +39,9 @@ static NSString *const kTouchEnabled = @"TOTKTouchEnabled", *kTouchScale = @"TOT
 /* The settings panel's rows. The internal-render row is TOTK only: BotW's iOS scene size is fixed at build time
    (game_patches_botw.c patch_phone_render; TOTK_RENDER_RES has no usable range on iOS), so the row would do nothing. */
 #ifdef GAME_BOTW
-enum { kRowEnable, kRowSize, kRowAspect, kRowScreen, kRowHud, kRowMotion, kRowAssign, kRowEdit, kRowReset, kRowClose, kPanelRows };
+enum { kRowEnable, kRowSize, kRowAspect, kRowScreen, kRowHud, kRowMotion, kRowAmiibo, kRowAssign, kRowEdit, kRowReset, kRowClose, kPanelRows };
 #else
-enum { kRowEnable, kRowSize, kRowAspect, kRowScreen, kRowRender, kRowHud, kRowMotion, kRowAssign, kRowEdit, kRowReset, kRowClose, kPanelRows };
+enum { kRowEnable, kRowSize, kRowAspect, kRowScreen, kRowRender, kRowHud, kRowMotion, kRowAmiibo, kRowAssign, kRowEdit, kRowReset, kRowClose, kPanelRows };
 #endif
 
 static BOOL english_ui(void) { return [NSLocale.preferredLanguages.firstObject hasPrefix:@"en"]; }   // the same rule as main.m's zh check
@@ -76,7 +76,8 @@ static NSString *binding_label(int i) {
 /* main.m / frontend_ios.m: rebuild the drawable from TOTK_IOS_DRAWABLE_H (the aspect follows in runtime_aspect_view). */
 void runtime_ios_sync_drawable(UIView *host);
 int motion_ios_set(int src);   /* motion_ios.m: the gyro source to persist (0 where the iPad has no device motion) */
-int motion_ios_active(const char **name);   /* motion_ios.m: 0 nothing feeds, 1 the iPad, 2 a controller (*name) */
+int motion_ios_active(const char **name);
+void amiibo_ios_present(int for_scan);   /* amiibo_ios.m: the amiibo menu over the game */   /* motion_ios.m: 0 nothing feeds, 1 the iPad, 2 a controller (*name) */
 
 /* The value each cycling row shows, from the state itself (the runtime's, not a copy kept here). */
 static NSString *aspect_label(void) {
@@ -343,6 +344,9 @@ static void stick_axes(CGPoint from, CGPoint to, CGFloat radius, int32_t *x, int
     } else if (CGRectContainsPoint(g.rows[kRowMotion], p)) {
         int next = (int)(([d integerForKey:kIpadMotion] + 1) % 5);   // No → iPad → Mando R → Mando L → Auto
         [d setInteger:motion_ios_set(next) forKey:kIpadMotion];   // live; iPad skipped to 0 where device motion is unavailable
+    } else if (CGRectContainsPoint(g.rows[kRowAmiibo], p)) {
+        panelOpen = NO; [self setNeedsDisplay];
+        amiibo_ios_present(0);
     } else if (CGRectContainsPoint(g.rows[kRowAssign], p)) {
         [self openRemap];
     } else if (CGRectContainsPoint(g.rows[kRowEdit], p)) {
@@ -511,6 +515,7 @@ static void draw_row(NSString *text, CGRect r, NSDictionary *attrs, BOOL right) 
     CGRect mr = g.rows[kRowMotion], mtop = CGRectMake(CGRectGetMinX(mr), CGRectGetMinY(mr), CGRectGetWidth(mr), CGRectGetHeight(mr) - 16);
     draw_row(motion_label(), mtop, val, YES);
     draw_row(motion_note(), CGRectMake(CGRectGetMinX(mr), CGRectGetMaxY(mr) - 16, CGRectGetWidth(mr), 16), note, YES);
+    draw_row(@"Amiibo\u2026", g.rows[kRowAmiibo], lab, NO);
     draw_row(en ? @"Assign buttons" : @"Asignar botones", g.rows[kRowAssign], lab, NO);
     draw_row(en ? @"Move buttons" : @"Mover botones", g.rows[kRowEdit], lab, NO);
     draw_row(en ? @"Reset" : @"Reiniciar", g.rows[kRowReset], lab, NO);

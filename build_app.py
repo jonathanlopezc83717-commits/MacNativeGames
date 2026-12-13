@@ -1366,6 +1366,15 @@ def step_app(tree, out, logs, *, version="v0", game='totk'):
             if lib.is_file():
                 clone(lib, res/'build/shader-libs'/lib.name)
         place_variant_libs(tree, res, version)
+    # The amiibo browser (runtime/frontend.m, key 8): names, curated rewards and the
+    # reduced figure pictures. thumbs/ is generated from the player's library by
+    # games/totk/scripts/amiibo_library.py and is not part of the source tree.
+    amiibo = tree/'assets/amiibo'
+    for name in ('catalog.json', 'rewards.json'):
+        if (amiibo/name).is_file():
+            clone(amiibo/name, res/'amiibo'/name)
+    if (amiibo/'thumbs').is_dir():
+        copy_tree(amiibo/'thumbs', res/'amiibo'/'thumbs')
     # after the checks above: signing it is slow
     place_data_bundle(data_bundle(tree, version, logs, bundle_id=bundle_id), tmp, res, version)
     clone(tree / 'build/app-launcher', tmp / f'Contents/MacOS/{executable}')
