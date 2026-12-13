@@ -44,12 +44,32 @@ void runtime_gamepad_switch_left(void *source, int x, int y) {
 }
 
 /* The player's button layout (controller_map.h): TOTK_CONTROLS names the file (the launcher: <data>/controls.txt and
-   checks it first). No file: the default layout. */
+   checks it first). No file (iOS): the bindings the panel saved in NSUserDefaults; none saved: the default layout. */
+static NSString *const kControllerMap = @"TOTKControllerMap", *const kControllerModes = @"TOTKControllerModes";
+
 static void load_controller_map(void) {
     controller_map_default(controllerMap, controllerModes);
     const char *path = getenv("TOTK_CONTROLS");
     FILE *f = path && *path ? fopen(path, "rb") : NULL;
-    if (!f) { fprintf(stderr, "[totk-input] controller layout: default\n"); return; }
+    if (!f) {
+        NSDictionary *saved = [NSUserDefaults.standardUserDefaults dictionaryForKey:kControllerMap];
+        if (!saved) { fprintf(stderr, "[totk-input] controller layout: default\n"); return; }
+        for (NSString *key in saved) {   /* physical index as a string -> Switch bit number */
+            int physical = key.intValue, target = [saved[key] intValue];
+            if (physical < 0 || physical >= CONTROLLER_BUTTONS || target < 0 || target >= CONTROLLER_SWITCH_BUTTONS) continue;
+            controllerMap[physical] = (uint16_t)(1u << target);
+        }
+        NSDictionary *modes = [NSUserDefaults.standardUserDefaults dictionaryForKey:kControllerModes];
+        for (NSString *key in modes) {   /* physical index -> CONTROLLER_* mode byte */
+            int physical = key.intValue, mode = [modes[key] intValue];
+            if (physical < 0 || physical >= CONTROLLER_BUTTONS || mode < 0 || mode > 255) continue;
+            controllerModes[physical] = (uint8_t)mode;
+        }
+        uint16_t defaults[CONTROLLER_BUTTONS]; uint8_t defaultModes[CONTROLLER_BUTTONS]; controller_map_default(defaults, defaultModes);
+        int changed = 0; for (int i = 0; i < CONTROLLER_BUTTONS; i++) changed += controllerMap[i] != defaults[i];
+        fprintf(stderr, "[totk-input] controller layout: NSUserDefaults (%d buttons changed)\n", changed);
+        return;
+    }
     char text[16384]; size_t n = fread(text, 1, sizeof text - 1, f); int whole = feof(f); fclose(f);
     if (!whole) runtime_fail("controller layout file too large");
     text[n] = 0;
@@ -58,6 +78,57 @@ static void load_controller_map(void) {
     uint16_t defaults[CONTROLLER_BUTTONS]; uint8_t defaultModes[CONTROLLER_BUTTONS]; controller_map_default(defaults, defaultModes);
     int changed = 0; for (int i = 0; i < CONTROLLER_BUTTONS; i++) changed += controllerMap[i] != defaults[i];
     fprintf(stderr, "[totk-input] controller layout: %s (%d buttons changed)\n", path, changed);
+}
+
+/* Persist both arrays the way load_controller_map reads them back; called after a binding. */
+void runtime_gamepad_save_map(void) {
+    NSUserDefaults *d = NSUserDefaults.standardUserDefaults;
+    NSMutableDictionary *map = [NSMutableDictionary dictionaryWithCapacity:CONTROLLER_BUTTONS];
+    NSMutableDictionary *modes = [NSMutableDictionary dictionaryWithCapacity:4];
+    for (int i = 0; i < CONTROLLER_BUTTONS; i++) {
+        if (controllerMap[i])
+            map[[NSString stringWithFormat:@"%d", i]] = [NSString stringWithFormat:@"%d", __builtin_ctz((unsigned)controllerMap[i])];
+        if (controllerModes[i] != CONTROLLER_HOLD)
+            modes[[NSString stringWithFormat:@"%d", i]] = [NSString stringWithFormat:@"%d", controllerModes[i]];
+    }
+    [d setObject:map forKey:kControllerMap];
+    if (modes.count) [d setObject:modes forKey:kControllerModes];
+    else [d removeObjectForKey:kControllerModes];
+}
+
+/* Button capture (the panel's "Assign buttons" subscreen): while armed, the next physical button pressed binds the
+   Switch button it was armed for. Main thread only — refresh_gamepads runs on the main queue. */
+static int remapArmed = -1;
+static void (*remapCallback)(int switchBit, int physicalIndex);
+
+int runtime_gamepad_remap_arm(int switchBit) {
+    if (remapArmed >= 0 || switchBit < 0 || switchBit >= CONTROLLER_SWITCH_BUTTONS) return -1;
+    remapArmed = switchBit;
+    return 0;
+}
+
+void runtime_gamepad_remap_cancel(void) { remapArmed = -1; }
+
+void runtime_gamepad_remap_set_callback(void (*cb)(int switchBit, int physicalIndex)) { remapCallback = cb; }
+
+/* The physical button (0..16: the controller's own, not the mouse's) driving this Switch button, -1 where none does.
+   A binding the panel made shows over a physical that only carries the button by default (the displaced default can
+   keep the same Switch button — two physicals on one Switch button is a state the modes loop already accepts). */
+int runtime_gamepad_map_get(int switchBit) {
+    if (switchBit < 0 || switchBit >= CONTROLLER_SWITCH_BUTTONS) return -1;
+    uint16_t target = (uint16_t)(1u << switchBit);
+    uint16_t defaults[CONTROLLER_BUTTONS]; uint8_t defaultModes[CONTROLLER_BUTTONS]; controller_map_default(defaults, defaultModes);
+    int fallback = -1;
+    for (int i = 0; i < CONTROLLER_MOUSE_FIRST; i++)
+        if (controllerMap[i] == target) {
+            if (controllerMap[i] != defaults[i]) return i;
+            if (fallback < 0) fallback = i;
+        }
+    return fallback;
+}
+
+const char *runtime_gamepad_physical_name(int physicalIndex) {
+    return physicalIndex >= 0 && physicalIndex < CONTROLLER_BUTTONS ? controller_physical_names[physicalIndex] : "";
 }
 
 static int32_t stick_axis(float value) {
@@ -75,10 +146,17 @@ static int32_t stronger_axis(int32_t a, int32_t b) {
 
 /* Settings the keys change (6: controller type, 7: mouse mode), one word each in a file next to controls.txt
    (TOTK_CONTROLS; a run without it, such as a test, neither reads nor writes them), so they hold for the next launch.
-   setting_read / setting_write are shared with the amiibo.txt path (applet_host.c, key 8). */
+   setting_read / setting_write are shared with the amiibo.txt path (applet_host.c, key 8). The iPad app has no
+   controls.txt (its layout lives in NSUserDefaults): there TOTK_SETTINGS_DIR (the app's Documents, ios/Sources/main.m)
+   holds the files instead. */
 static int setting_path(const char *name, char *out, size_t size) {
     const char *controls = getenv("TOTK_CONTROLS");
-    if (!controls || !*controls) return 0;
+    if (!controls || !*controls) {
+        const char *dir = getenv("TOTK_SETTINGS_DIR");
+        if (!dir || !*dir) return 0;
+        int n = snprintf(out, size, "%s/%s", dir, name);
+        return n > 0 && (size_t)n < size;
+    }
     const char *slash = strrchr(controls, '/');
     int dir = slash ? (int)(slash - controls) : 0;
     int n = slash ? snprintf(out, size, "%.*s/%s", dir, controls, name) : snprintf(out, size, "%s", name);
@@ -462,6 +540,25 @@ static void refresh_gamepads(void) {
     uint64_t now = runtime_now_ns(), edges = physical & ~physicalPrev, synthetic = 0, suppressed = 0;
     int moving = next.lx || next.ly;
     physicalPrev = physical;
+    if (remapArmed >= 0) {
+        /* The next real controller button pressed (physical 0..16; the mouse's buttons are not capture candidates)
+           binds the armed Switch button. Every other physical already driving it returns to its default binding —
+           its own default may share the Switch button, which the modes loop below already accepts. */
+        uint64_t capture = edges & ((1ULL << CONTROLLER_MOUSE_FIRST) - 1);
+        if (capture) {
+            int phys = __builtin_ctzll(capture);
+            uint16_t target = (uint16_t)(1u << remapArmed);
+            int switchBit = remapArmed;
+            remapArmed = -1;
+            uint16_t defaults[CONTROLLER_BUTTONS]; uint8_t defaultModes[CONTROLLER_BUTTONS]; controller_map_default(defaults, defaultModes);
+            for (int i = 0; i < CONTROLLER_BUTTONS; i++)
+                if (i != phys && controllerMap[i] == target) controllerMap[i] = defaults[i];
+            controllerMap[phys] = target;
+            runtime_gamepad_save_map();
+            void (*cb)(int, int) = remapCallback;
+            if (cb) dispatch_async(dispatch_get_main_queue(), ^{ cb(switchBit, phys); });
+        }
+    }
     for (int i = 0; i < CONTROLLER_BUTTONS; i++) {
         uint64_t bit = 1ULL << i;
         int kind = controller_mode_kind(controllerModes[i]);

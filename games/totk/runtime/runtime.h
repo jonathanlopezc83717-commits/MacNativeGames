@@ -132,6 +132,13 @@ void runtime_gamepad_read(RuntimeGamepadState *out);
 void runtime_gamepad_clear(void);
 int runtime_gamepad_type_cycle(void);       /* runtime/gamepad.m: key 6, the controller type auto -> Xbox -> PlayStation -> Switch (gamepad_layout.h GAMEPAD_TYPE_*) */
 int runtime_gamepad_type(int *detected);    /* runtime/gamepad.m, main thread: the picked type; *detected = auto's guess for the connected controller, -1 none */
+/* The panel's button assignment: capture the next physical press for a Switch button. Main thread. */
+void runtime_gamepad_save_map(void);        /* runtime/gamepad.m: persist controllerMap / controllerModes (iOS: NSUserDefaults; a TOTK_CONTROLS file wins when set) */
+int runtime_gamepad_remap_arm(int switchBit);   /* runtime/gamepad.m: arm capture; 0, or -1 if capture is already armed or switchBit is out of range */
+void runtime_gamepad_remap_cancel(void);    /* runtime/gamepad.m: drop the armed capture without binding */
+void runtime_gamepad_remap_set_callback(void (*cb)(int switchBit, int physicalIndex));   /* runtime/gamepad.m: a binding completed, on the main queue; NULL unregisters */
+int runtime_gamepad_map_get(int switchBit); /* runtime/gamepad.m: the physical button (0..16) driving this Switch button, -1 where none does */
+const char *runtime_gamepad_physical_name(int physicalIndex);   /* runtime/gamepad.m: controller_physical_names[physicalIndex], "" out of range */
 int runtime_mouse_toggle(void);             /* runtime/gamepad.m: key 7, mouse mode on (1) / off (0) */
 int runtime_mouse_enabled(void);
 void runtime_mouse_set_hook(void (*hook)(void));   /* the window (frontend.m): mouse mode changed, on the main queue */

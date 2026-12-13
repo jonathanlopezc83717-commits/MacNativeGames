@@ -72,7 +72,7 @@ def main():
     p.add_argument('--tree',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--version',choices=['v0','v112','v121','v143','botw160','botw190'],required=True);p.add_argument('--logs',type=Path,required=True)
     p.add_argument('--platform',choices=['ios','visionos'],default='ios')
-    p.add_argument('--image-outside',action='store_true',help='leave romfs.bin out: the device keeps it in Documents/GameData');p.add_argument('--app-name',default='Tears of the Kingdom');p.add_argument('--bundle-id',default='org.macnativegames.totk')
+    p.add_argument('--amiibo-library',type=Path,help='folder of NTAG215 .bin dumps to ship in the app (default assets/amiibo/library)');p.add_argument('--image-outside',action='store_true',help='leave romfs.bin out: the device keeps it in Documents/GameData');p.add_argument('--app-name',default='Tears of the Kingdom');p.add_argument('--bundle-id',default='org.macnativegames.totk')
     a=p.parse_args(); tree=a.tree.resolve(); ios=tree/'ios';gen=ios/'Gen';logs=a.logs.resolve(); out=a.out.resolve()
     if out.suffix.lower() not in ('.ipa','.app'): raise RuntimeError('iOS output path must end in .ipa (or .app: the unsigned folder)')
     env=dict(os.environ,DEVELOPER_DIR=developer_dir())
@@ -121,6 +121,14 @@ def main():
     for lib in ('libopus.a','libvpx.a'): clone(deps/'lib'/lib,gen/'deps/lib'/lib)
     seed_src=tree/f'build/shader-seed/{a.version}'; seed=gen/'totk/shader-seed'
     if not (seed_src/'seed-manifest.json').is_file(): raise RuntimeError(f'missing verified shader seed: {seed_src}')
+    # The app's DMSH_CHAIN must equal the seed's chain: iOS cannot translate during play, so a stale seed
+    # (identity rejected at startup) means a screen of skipped draws (magenta) with no way to recover on device.
+    code_chain=next((l.split('"')[1] for l in (tree/'third_party/d2r_gfx/gfx/nvn/dmsh_chain.h').read_text().splitlines()
+                     if l.startswith('#define DMSH_CHAIN ')), None)
+    seed_chain=json.loads((seed_src/'seed-manifest.json').read_text()).get('chain')
+    if code_chain and seed_chain != code_chain:
+        raise RuntimeError(f'shader seed chain {seed_chain!r} != code chain {code_chain!r}: re-run prepare_shader_seed '
+                           f'(build_app.py step_shaders) for this version before build_ipa.py')
     import hashlib
     source_manifest_hash=hashlib.sha256((seed_src/'seed-manifest.json').read_bytes()).hexdigest()
     reuse_seed=seed_reusable(seed,source_manifest_hash,json.loads((seed_src/'seed-manifest.json').read_text())['files'],sdk_name)
@@ -143,7 +151,7 @@ def main():
     # Generate the app project with resolved identity and the embedded-segment linker flags.
     env.update(TOTK_APP_NAME=a.app_name,TOTK_BUNDLE_ID=a.bundle_id)
     xcconfig=gen/'totk.xcconfig'
-    frameworks=' '.join('-framework '+x for x in ['UIKit','Metal','MetalFX','Foundation','QuartzCore','ImageIO','CoreGraphics','CoreText','UniformTypeIdentifiers','CoreFoundation','AudioToolbox','GameController','AVFAudio','Security'])
+    frameworks=' '.join('-framework '+x for x in ['UIKit','Metal','MetalFX','Foundation','QuartzCore','ImageIO','CoreGraphics','CoreText','UniformTypeIdentifiers','CoreFoundation','AudioToolbox','GameController','CoreMotion','AVFAudio','Security'])
     xcconfig.write_text(f'OTHER_LDFLAGS = $(inherited) {frameworks} Gen/deps/lib/libopus.a Gen/deps/lib/libvpx.a {flags}\n')
     run(['xcodegen','generate','--spec','project.generated.yml'],ios,logs/'xcodegen.log',env)
     derived=tree/('build/xros-derived' if vision else 'build/ios-derived');run(['xcodebuild','-project','TOTKIOS.xcodeproj','-scheme','TOTKIOS','-configuration','Release',
@@ -174,6 +182,18 @@ def main():
         for pack in sorted(aoc.iterdir()) if aoc.is_dir() else []:
             if (pack/'romfs.bin').is_file() and (pack/'runtime-index.bin').is_file():
                 for n in ('romfs.bin','runtime-index.bin'): clone(pack/n,res/'aoc'/pack.name/n)
+    # amiibo (ios/Sources/amiibo_ios.m, main.m): the menu's catalog, rewards and pictures, and the player's .bin dumps,
+    # in GameData/amiibo and GameData/amiibo/library. iOS has no folder to pick them from, so they ship in the app:
+    # --amiibo-library names the folder (default games/totk/assets/amiibo/library, git-ignored; scripts/amiibo_library.py
+    # fills it). Only .bin files go in, keeping their folders; none found: the menu says the app has no amiibo.
+    amiibo=tree/'assets/amiibo'
+    for name in ('catalog.json','rewards.json'):
+        if (amiibo/name).is_file(): clone(amiibo/name,res/'amiibo'/name)
+    if (amiibo/'thumbs').is_dir(): copy_tree(amiibo/'thumbs',res/'amiibo'/'thumbs')
+    library=(a.amiibo_library or amiibo/'library').expanduser()
+    dumps=[p for p in library.rglob('*') if p.is_file() and p.suffix.lower()=='.bin' and not p.name.startswith('._')] if library.is_dir() else []
+    for p in dumps: clone(p,res/'amiibo'/'library'/p.relative_to(library))
+    print(f'amiibo: {len(dumps)} dumps from {library}' if dumps else f'amiibo: no .bin dumps in {library}; the menu will be empty',flush=True)
     # The first frame waits only for the title screen's shaders (pso_title.tsv); the runtime looks for the list next to
     # DM_NVN_SHMAP, which is in shader-seed on iOS. Without it the first frame waits for the whole warm-up.
     # Exported from the one shared shader list (games/totk/assets/shader_list.tsv, docs/shader-list.md).

@@ -1,0 +1,2993 @@
+{
+  "version": 1,
+  "generated": "2026-11-07",
+  "library": "/Volumes/SSD JONA/Juegos/amiibos/amiiboall0630-1",
+  "source": "AmiiboAPI (names, series and figure pictures)",
+  "count": 745,
+  "amiibos": {
+    "0x0000000000000002": {
+      "name": "Mario",
+      "series": "Super Smash Bros."
+    },
+    "0x0000000000340102": {
+      "name": "Mario",
+      "series": "Mario"
+    },
+    "0x00000000003c0102": {
+      "name": "Mario - Gold Edition",
+      "series": "Mario"
+    },
+    "0x00000000003d0102": {
+      "name": "Mario - Silver Edition",
+      "series": "Mario"
+    },
+    "0x0000000002380602": {
+      "name": "8-Bit Mario Classic Color",
+      "series": "Mario"
+    },
+    "0x0000000002390602": {
+      "name": "8-Bit Mario Modern Color",
+      "series": "Mario"
+    },
+    "0x0000000003710102": {
+      "name": "Mario - Wedding",
+      "series": "Mario"
+    },
+    "0x0000010000190002": {
+      "name": "Dr. Mario",
+      "series": "Super Smash Bros."
+    },
+    "0x0000030003a60102": {
+      "name": "Mario - Cat",
+      "series": "Mario"
+    },
+    "0x00010000000c0002": {
+      "name": "Luigi",
+      "series": "Super Smash Bros."
+    },
+    "0x0001000000350102": {
+      "name": "Luigi",
+      "series": "Mario"
+    },
+    "0x0002000000010002": {
+      "name": "Peach",
+      "series": "Super Smash Bros."
+    },
+    "0x0002000000360102": {
+      "name": "Peach",
+      "series": "Mario"
+    },
+    "0x0002000003720102": {
+      "name": "Peach - Wedding",
+      "series": "Mario"
+    },
+    "0x0002010003a70102": {
+      "name": "Peach - Cat",
+      "series": "Mario"
+    },
+    "0x0003000000020002": {
+      "name": "Yoshi",
+      "series": "Super Smash Bros."
+    },
+    "0x0003000000370102": {
+      "name": "Yoshi",
+      "series": "Mario"
+    },
+    "0x0003010200410302": {
+      "name": "Green Yarn Yoshi",
+      "series": "Yoshi's Woolly World"
+    },
+    "0x0003010200420302": {
+      "name": "Pink Yarn Yoshi",
+      "series": "Yoshi's Woolly World"
+    },
+    "0x0003010200430302": {
+      "name": "Light Blue Yarn Yoshi",
+      "series": "Yoshi's Woolly World"
+    },
+    "0x00030102023e0302": {
+      "name": "Mega Yarn Yoshi",
+      "series": "Yoshi's Woolly World"
+    },
+    "0x0004000002620102": {
+      "name": "Rosalina",
+      "series": "Mario"
+    },
+    "0x0004010000130002": {
+      "name": "Rosalina & Luma",
+      "series": "Super Smash Bros."
+    },
+    "0x0005000000140002": {
+      "name": "Bowser",
+      "series": "Super Smash Bros."
+    },
+    "0x0005000000390102": {
+      "name": "Bowser",
+      "series": "Mario"
+    },
+    "0x0005000003730102": {
+      "name": "Bowser - Wedding",
+      "series": "Mario"
+    },
+    "0x0005ff00023a0702": {
+      "name": "Hammer Slam Bowser",
+      "series": "Skylanders SuperChargers"
+    },
+    "0x0006000000150002": {
+      "name": "Bowser Jr.",
+      "series": "Super Smash Bros."
+    },
+    "0x00070000001a0002": {
+      "name": "Wario",
+      "series": "Super Smash Bros."
+    },
+    "0x0007000002630102": {
+      "name": "Wario",
+      "series": "Mario"
+    },
+    "0x0008000000030002": {
+      "name": "Donkey Kong",
+      "series": "Super Smash Bros."
+    },
+    "0x0008000002640102": {
+      "name": "Donkey Kong",
+      "series": "Mario"
+    },
+    "0x0008ff00023b0702": {
+      "name": "Turbo Charge Donkey Kong",
+      "series": "Skylanders SuperChargers"
+    },
+    "0x00090000000d0002": {
+      "name": "Diddy Kong",
+      "series": "Super Smash Bros."
+    },
+    "0x0009000002650102": {
+      "name": "Diddy Kong",
+      "series": "Mario"
+    },
+    "0x000a000000380102": {
+      "name": "Toad",
+      "series": "Mario"
+    },
+    "0x0013000002660102": {
+      "name": "Daisy",
+      "series": "Mario"
+    },
+    "0x00130000037a0002": {
+      "name": "Daisy",
+      "series": "Super Smash Bros."
+    },
+    "0x0014000002670102": {
+      "name": "Waluigi",
+      "series": "Mario"
+    },
+    "0x0015000003670102": {
+      "name": "Goomba",
+      "series": "Mario"
+    },
+    "0x0017000002680102": {
+      "name": "Boo",
+      "series": "Mario"
+    },
+    "0x0023000003680102": {
+      "name": "Koopa Troopa",
+      "series": "Mario"
+    },
+    "0x00240000038d0002": {
+      "name": "Piranha Plant",
+      "series": "Super Smash Bros."
+    },
+    "0x00800102035d0302": {
+      "name": "Poochy",
+      "series": "Yoshi's Woolly World"
+    },
+    "0x00c00000037b0002": {
+      "name": "King K. Rool",
+      "series": "Super Smash Bros."
+    },
+    "0x0100000000040002": {
+      "name": "Link",
+      "series": "Super Smash Bros."
+    },
+    "0x01000000034b0902": {
+      "name": "Link - Ocarina of Time",
+      "series": "The Legend of Zelda"
+    },
+    "0x01000000034c0902": {
+      "name": "Link - Majora's Mask",
+      "series": "The Legend of Zelda"
+    },
+    "0x01000000034d0902": {
+      "name": "Link - Twilight Princess",
+      "series": "The Legend of Zelda"
+    },
+    "0x01000000034e0902": {
+      "name": "Link - Skyward Sword",
+      "series": "The Legend of Zelda"
+    },
+    "0x01000000034f0902": {
+      "name": "8-Bit Link",
+      "series": "The Legend of Zelda"
+    },
+    "0x0100000003530902": {
+      "name": "Link - Archer",
+      "series": "The Legend of Zelda"
+    },
+    "0x0100000003540902": {
+      "name": "Link - Rider",
+      "series": "The Legend of Zelda"
+    },
+    "0x01000000037c0002": {
+      "name": "Young Link",
+      "series": "Super Smash Bros."
+    },
+    "0x0100000003990902": {
+      "name": "Link - Link's Awakening",
+      "series": "The Legend of Zelda"
+    },
+    "0x0100000004180902": {
+      "name": "Link - Tears of the Kingdom",
+      "series": "The Legend of Zelda"
+    },
+    "0x0100000004190902": {
+      "name": "Zelda - Tears of the Kingdom",
+      "series": "The Legend of Zelda",
+      "official": "0x0101000004190902"
+    },
+    "0x01000000041a0902": {
+      "name": "Ganondorf - Tears of the Kingdom",
+      "series": "The Legend of Zelda",
+      "official": "0x01020100041a0902"
+    },
+    "0x0100010000160002": {
+      "name": "Toon Link",
+      "series": "Super Smash Bros."
+    },
+    "0x0100010003500902": {
+      "name": "Toon Link - The Wind Waker",
+      "series": "The Legend of Zelda"
+    },
+    "0x01010000000e0002": {
+      "name": "Zelda",
+      "series": "Super Smash Bros."
+    },
+    "0x0101000003520902": {
+      "name": "Toon Zelda - The Wind Waker",
+      "series": "The Legend of Zelda"
+    },
+    "0x0101000003560902": {
+      "name": "Zelda",
+      "series": "The Legend of Zelda"
+    },
+    "0x0101010000170002": {
+      "name": "Sheik",
+      "series": "Super Smash Bros."
+    },
+    "0x0101030004140902": {
+      "name": "Zelda & Loftwing",
+      "series": "The Legend of Zelda"
+    },
+    "0x01020100001b0002": {
+      "name": "Ganondorf",
+      "series": "Super Smash Bros."
+    },
+    "0x01030000024f0902": {
+      "name": "Midna & Wolf Link",
+      "series": "The Legend of Zelda"
+    },
+    "0x0105000003580902": {
+      "name": "Daruk",
+      "series": "The Legend of Zelda"
+    },
+    "0x0106000003590902": {
+      "name": "Urbosa",
+      "series": "The Legend of Zelda"
+    },
+    "0x01070000035a0902": {
+      "name": "Mipha",
+      "series": "The Legend of Zelda"
+    },
+    "0x01080000035b0902": {
+      "name": "Revali",
+      "series": "The Legend of Zelda"
+    },
+    "0x0140000003550902": {
+      "name": "Guardian",
+      "series": "The Legend of Zelda"
+    },
+    "0x01410000035c0902": {
+      "name": "Bokoblin",
+      "series": "The Legend of Zelda"
+    },
+    "0x0180000000080002": {
+      "name": "Villager",
+      "series": "Super Smash Bros."
+    },
+    "0x01810000024b0502": {
+      "name": "Isabelle - Summer Outfit",
+      "series": "Animal Crossing"
+    },
+    "0x01810000037d0002": {
+      "name": "Isabelle",
+      "series": "Super Smash Bros."
+    },
+    "0x0181000100440502": {
+      "name": "Isabelle",
+      "series": "Animal Crossing"
+    },
+    "0x0181000101d40502": {
+      "name": "Isabelle - Character Parfait",
+      "series": "Animal Crossing"
+    },
+    "0x01810100023f0502": {
+      "name": "Isabelle - Winter Outfit",
+      "series": "Animal Crossing"
+    },
+    "0x0181010100b40502": {
+      "name": "Isabelle - Winter",
+      "series": "Animal Crossing"
+    },
+    "0x01810201011a0502": {
+      "name": "Isabelle - Kimono",
+      "series": "Animal Crossing"
+    },
+    "0x0181030101700502": {
+      "name": "Isabelle - Dress",
+      "series": "Animal Crossing"
+    },
+    "0x0181040103aa0502": {
+      "name": "Isabelle",
+      "series": "Animal Crossing"
+    },
+    "0x0181050103bf0502": {
+      "name": "Isabelle - Sweater",
+      "series": "Animal Crossing"
+    },
+    "0x0182000002400502": {
+      "name": "K. K. Slider",
+      "series": "Animal Crossing"
+    },
+    "0x0182000100a80502": {
+      "name": "K.K. Slider",
+      "series": "Animal Crossing"
+    },
+    "0x0182000101d80502": {
+      "name": "K. K. Slider - Pikopuri",
+      "series": "Animal Crossing"
+    },
+    "0x0182000103b20502": {
+      "name": "K.K. Slider",
+      "series": "Animal Crossing"
+    },
+    "0x0182010100460502": {
+      "name": "DJ KK",
+      "series": "Animal Crossing"
+    },
+    "0x0183000002420502": {
+      "name": "Tom Nook",
+      "series": "Animal Crossing"
+    },
+    "0x0183000100450502": {
+      "name": "Tom Nook",
+      "series": "Animal Crossing"
+    },
+    "0x01830101010e0502": {
+      "name": "Tom Nook - Jacket",
+      "series": "Animal Crossing"
+    },
+    "0x0183020103a80502": {
+      "name": "Tom Nook",
+      "series": "Animal Crossing"
+    },
+    "0x0183030103be0502": {
+      "name": "Tom Nook - Coat",
+      "series": "Animal Crossing"
+    },
+    "0x01840000024d0502": {
+      "name": "Timmy & Tommy",
+      "series": "Animal Crossing"
+    },
+    "0x0184050103a90502": {
+      "name": "Timmy & Tommy",
+      "series": "Animal Crossing"
+    },
+    "0x01850001004b0502": {
+      "name": "Timmy",
+      "series": "Animal Crossing"
+    },
+    "0x0185020101170502": {
+      "name": "Timmy - Full Apron",
+      "series": "Animal Crossing"
+    },
+    "0x0185040101790502": {
+      "name": "Timmy - Suit",
+      "series": "Animal Crossing"
+    },
+    "0x0186010100af0502": {
+      "name": "Tommy - Uniform",
+      "series": "Animal Crossing"
+    },
+    "0x0186030101750502": {
+      "name": "Tommy - Suit",
+      "series": "Animal Crossing"
+    },
+    "0x0187000100470502": {
+      "name": "Sable",
+      "series": "Animal Crossing"
+    },
+    "0x0187000103b00502": {
+      "name": "Sable",
+      "series": "Animal Crossing"
+    },
+    "0x0188000002410502": {
+      "name": "Mabel",
+      "series": "Animal Crossing"
+    },
+    "0x0188000101120502": {
+      "name": "Mabel",
+      "series": "Animal Crossing"
+    },
+    "0x0188000103af0502": {
+      "name": "Mabel",
+      "series": "Animal Crossing"
+    },
+    "0x0189000100ab0502": {
+      "name": "Labelle",
+      "series": "Animal Crossing"
+    },
+    "0x0189010103b10502": {
+      "name": "Label",
+      "series": "Animal Crossing"
+    },
+    "0x018a000002450502": {
+      "name": "Reese",
+      "series": "Animal Crossing"
+    },
+    "0x018a000100a90502": {
+      "name": "Reese",
+      "series": "Animal Crossing"
+    },
+    "0x018b000002460502": {
+      "name": "Cyrus",
+      "series": "Animal Crossing"
+    },
+    "0x018b000101150502": {
+      "name": "Cyrus",
+      "series": "Animal Crossing"
+    },
+    "0x018c000002430502": {
+      "name": "Digby",
+      "series": "Animal Crossing"
+    },
+    "0x018c0001004c0502": {
+      "name": "Digby",
+      "series": "Animal Crossing"
+    },
+    "0x018c010101180502": {
+      "name": "Digby - Raincoat",
+      "series": "Animal Crossing"
+    },
+    "0x018d0000024c0502": {
+      "name": "Rover",
+      "series": "Animal Crossing"
+    },
+    "0x018d0001010c0502": {
+      "name": "Rover",
+      "series": "Animal Crossing"
+    },
+    "0x018e000002490502": {
+      "name": "Resetti",
+      "series": "Animal Crossing"
+    },
+    "0x018e000100490502": {
+      "name": "Resetti",
+      "series": "Animal Crossing"
+    },
+    "0x018e010101780502": {
+      "name": "Resetti - Without Hat",
+      "series": "Animal Crossing"
+    },
+    "0x018f000100b30502": {
+      "name": "Don Resetti",
+      "series": "Animal Crossing"
+    },
+    "0x018f010101190502": {
+      "name": "Don Resetti - Without Hat",
+      "series": "Animal Crossing"
+    },
+    "0x0190000101710502": {
+      "name": "Brewster",
+      "series": "Animal Crossing"
+    },
+    "0x01910001004e0502": {
+      "name": "Harriet",
+      "series": "Animal Crossing"
+    },
+    "0x0192000002470502": {
+      "name": "Blathers",
+      "series": "Animal Crossing"
+    },
+    "0x01920001010d0502": {
+      "name": "Blathers",
+      "series": "Animal Crossing"
+    },
+    "0x0192000103ad0502": {
+      "name": "Blathers",
+      "series": "Animal Crossing"
+    },
+    "0x0193000002480502": {
+      "name": "Celeste",
+      "series": "Animal Crossing"
+    },
+    "0x0193000101740502": {
+      "name": "Celeste",
+      "series": "Animal Crossing"
+    },
+    "0x0193000103ae0502": {
+      "name": "Celeste",
+      "series": "Animal Crossing"
+    },
+    "0x01940000024a0502": {
+      "name": "Kicks",
+      "series": "Animal Crossing"
+    },
+    "0x0194000100aa0502": {
+      "name": "Kicks",
+      "series": "Animal Crossing"
+    },
+    "0x0194000103b60502": {
+      "name": "Kicks",
+      "series": "Animal Crossing"
+    },
+    "0x0195000100b00502": {
+      "name": "Porter",
+      "series": "Animal Crossing"
+    },
+    "0x01960000024e0502": {
+      "name": "Kapp'n",
+      "series": "Animal Crossing"
+    },
+    "0x0196000100480502": {
+      "name": "Kapp'n",
+      "series": "Animal Crossing"
+    },
+    "0x0197000101770502": {
+      "name": "Leilani",
+      "series": "Animal Crossing"
+    },
+    "0x0198000100b10502": {
+      "name": "Leila",
+      "series": "Animal Crossing"
+    },
+    "0x0199000101160502": {
+      "name": "Grams",
+      "series": "Animal Crossing"
+    },
+    "0x019a000100b70502": {
+      "name": "Chip",
+      "series": "Animal Crossing"
+    },
+    "0x019b000100b60502": {
+      "name": "Nat",
+      "series": "Animal Crossing"
+    },
+    "0x019c000101730502": {
+      "name": "Phineas",
+      "series": "Animal Crossing"
+    },
+    "0x019d000100ac0502": {
+      "name": "Copper",
+      "series": "Animal Crossing"
+    },
+    "0x019e000100ad0502": {
+      "name": "Booker",
+      "series": "Animal Crossing"
+    },
+    "0x019f000101110502": {
+      "name": "Pete",
+      "series": "Animal Crossing"
+    },
+    "0x01a00001010f0502": {
+      "name": "Pelly",
+      "series": "Animal Crossing"
+    },
+    "0x01a1000101100502": {
+      "name": "Phyllis",
+      "series": "Animal Crossing"
+    },
+    "0x01a20001017d0502": {
+      "name": "Gulliver",
+      "series": "Animal Crossing"
+    },
+    "0x01a2000103b90502": {
+      "name": "Gulliver",
+      "series": "Animal Crossing"
+    },
+    "0x01a30001004a0502": {
+      "name": "Joan",
+      "series": "Animal Crossing"
+    },
+    "0x01a40001004d0502": {
+      "name": "Pascal",
+      "series": "Animal Crossing"
+    },
+    "0x01a5000101720502": {
+      "name": "Katrina",
+      "series": "Animal Crossing"
+    },
+    "0x01a6000100500502": {
+      "name": "Saharah",
+      "series": "Animal Crossing"
+    },
+    "0x01a6000103b70502": {
+      "name": "Saharah",
+      "series": "Animal Crossing"
+    },
+    "0x01a7000101140502": {
+      "name": "Wendell",
+      "series": "Animal Crossing"
+    },
+    "0x01a80001004f0502": {
+      "name": "Redd",
+      "series": "Animal Crossing"
+    },
+    "0x01a80101017e0502": {
+      "name": "Redd - Shirt",
+      "series": "Animal Crossing"
+    },
+    "0x01a9000101760502": {
+      "name": "Gracie",
+      "series": "Animal Crossing"
+    },
+    "0x01aa000100530502": {
+      "name": "Lyle",
+      "series": "Animal Crossing"
+    },
+    "0x01ab0001017c0502": {
+      "name": "Pave",
+      "series": "Animal Crossing"
+    },
+    "0x01ac0001017f0502": {
+      "name": "Zipper",
+      "series": "Animal Crossing"
+    },
+    "0x01ad000100b80502": {
+      "name": "Jack",
+      "series": "Animal Crossing"
+    },
+    "0x01ae0001011b0502": {
+      "name": "Franklin",
+      "series": "Animal Crossing"
+    },
+    "0x01af0001011c0502": {
+      "name": "Jingle",
+      "series": "Animal Crossing"
+    },
+    "0x01b0000100520502": {
+      "name": "Tortimer",
+      "series": "Animal Crossing"
+    },
+    "0x01b1000100b20502": {
+      "name": "Shrunk",
+      "series": "Animal Crossing"
+    },
+    "0x01b10101017b0502": {
+      "name": "Shrunk - Loud Jacket",
+      "series": "Animal Crossing"
+    },
+    "0x01b3000100b50502": {
+      "name": "Blanca",
+      "series": "Animal Crossing"
+    },
+    "0x01b4000101130502": {
+      "name": "Leif",
+      "series": "Animal Crossing"
+    },
+    "0x01b5000100510502": {
+      "name": "Luna",
+      "series": "Animal Crossing"
+    },
+    "0x01b6000100ae0502": {
+      "name": "Katie",
+      "series": "Animal Crossing"
+    },
+    "0x01c1000002440502": {
+      "name": "Lottie",
+      "series": "Animal Crossing"
+    },
+    "0x01c1000100540502": {
+      "name": "Lottie",
+      "series": "Animal Crossing"
+    },
+    "0x01c10101017a0502": {
+      "name": "Lottie - Black Skirt And Bow",
+      "series": "Animal Crossing"
+    },
+    "0x01c1020103bb0502": {
+      "name": "Lottie - Island",
+      "series": "Animal Crossing"
+    },
+    "0x0200000100a10502": {
+      "name": "Cyrano",
+      "series": "Animal Crossing"
+    },
+    "0x02010001016a0502": {
+      "name": "Antonio",
+      "series": "Animal Crossing"
+    },
+    "0x0202000101030502": {
+      "name": "Pango",
+      "series": "Animal Crossing"
+    },
+    "0x02030001019a0502": {
+      "name": "Anabelle",
+      "series": "Animal Crossing"
+    },
+    "0x0206000103120502": {
+      "name": "Snooty",
+      "series": "Animal Crossing"
+    },
+    "0x0208000100960502": {
+      "name": "Annalisa",
+      "series": "Animal Crossing"
+    },
+    "0x02090001019f0502": {
+      "name": "Olaf",
+      "series": "Animal Crossing"
+    },
+    "0x0214000100e40502": {
+      "name": "Teddy",
+      "series": "Animal Crossing"
+    },
+    "0x0215000101820502": {
+      "name": "Pinky",
+      "series": "Animal Crossing"
+    },
+    "0x0216000100570502": {
+      "name": "Curt",
+      "series": "Animal Crossing"
+    },
+    "0x0217000101b30502": {
+      "name": "Chow",
+      "series": "Animal Crossing"
+    },
+    "0x02190001007e0502": {
+      "name": "Nate",
+      "series": "Animal Crossing"
+    },
+    "0x021a000100da0502": {
+      "name": "Groucho",
+      "series": "Animal Crossing"
+    },
+    "0x021b000100800502": {
+      "name": "Tutu",
+      "series": "Animal Crossing"
+    },
+    "0x021c000102f70502": {
+      "name": "Ursala",
+      "series": "Animal Crossing"
+    },
+    "0x021d000101cd0502": {
+      "name": "Grizzly",
+      "series": "Animal Crossing"
+    },
+    "0x021e000101230502": {
+      "name": "Paula",
+      "series": "Animal Crossing"
+    },
+    "0x021f000103170502": {
+      "name": "Ike",
+      "series": "Animal Crossing"
+    },
+    "0x0220000100fd0502": {
+      "name": "Charlise",
+      "series": "Animal Crossing"
+    },
+    "0x02210001013c0502": {
+      "name": "Beardo",
+      "series": "Animal Crossing"
+    },
+    "0x0222000101440502": {
+      "name": "Klaus",
+      "series": "Animal Crossing"
+    },
+    "0x022d000100f20502": {
+      "name": "Jay",
+      "series": "Animal Crossing"
+    },
+    "0x022e000101d30502": {
+      "name": "Robin",
+      "series": "Animal Crossing"
+    },
+    "0x022f0001011e0502": {
+      "name": "Anchovy",
+      "series": "Animal Crossing"
+    },
+    "0x0230000101d20502": {
+      "name": "Twiggy",
+      "series": "Animal Crossing"
+    },
+    "0x02310001006a0502": {
+      "name": "Jitters",
+      "series": "Animal Crossing"
+    },
+    "0x0232000102ea0502": {
+      "name": "Piper",
+      "series": "Animal Crossing"
+    },
+    "0x0233000103060502": {
+      "name": "Admiral",
+      "series": "Animal Crossing"
+    },
+    "0x0235000100840502": {
+      "name": "Midge",
+      "series": "Animal Crossing"
+    },
+    "0x0238000102f80502": {
+      "name": "Jacob",
+      "series": "Animal Crossing"
+    },
+    "0x023c000100bd0502": {
+      "name": "Lucha",
+      "series": "Animal Crossing"
+    },
+    "0x023d000101b50502": {
+      "name": "Jacques",
+      "series": "Animal Crossing"
+    },
+    "0x023e000100d10502": {
+      "name": "Peck",
+      "series": "Animal Crossing"
+    },
+    "0x023f000101660502": {
+      "name": "Sparro",
+      "series": "Animal Crossing"
+    },
+    "0x024a000101d10502": {
+      "name": "Angus",
+      "series": "Animal Crossing"
+    },
+    "0x024b000101260502": {
+      "name": "Rodeo",
+      "series": "Animal Crossing"
+    },
+    "0x024d000102f60502": {
+      "name": "Stu",
+      "series": "Animal Crossing"
+    },
+    "0x024f000100810502": {
+      "name": "T-Bone",
+      "series": "Animal Crossing"
+    },
+    "0x0251000100c10502": {
+      "name": "Coach",
+      "series": "Animal Crossing"
+    },
+    "0x0252000100fe0502": {
+      "name": "Vic",
+      "series": "Animal Crossing"
+    },
+    "0x025d000100550502": {
+      "name": "Bob",
+      "series": "Animal Crossing"
+    },
+    "0x025e000101250502": {
+      "name": "Mitzi",
+      "series": "Animal Crossing"
+    },
+    "0x025f000101c50502": {
+      "name": "Rosie",
+      "series": "Animal Crossing"
+    },
+    "0x025f000101d70502": {
+      "name": "Rosie - Amiibo Festival",
+      "series": "Animal Crossing"
+    },
+    "0x0260000100d20502": {
+      "name": "Olivia",
+      "series": "Animal Crossing"
+    },
+    "0x0261000100650502": {
+      "name": "Kiki",
+      "series": "Animal Crossing"
+    },
+    "0x0262000101370502": {
+      "name": "Tangy",
+      "series": "Animal Crossing"
+    },
+    "0x0263000100750502": {
+      "name": "Punchy",
+      "series": "Animal Crossing"
+    },
+    "0x0264000101ac0502": {
+      "name": "Purrl",
+      "series": "Animal Crossing"
+    },
+    "0x0265000101540502": {
+      "name": "Moe",
+      "series": "Animal Crossing"
+    },
+    "0x0266000100680502": {
+      "name": "Kabuki",
+      "series": "Animal Crossing"
+    },
+    "0x0267000101080502": {
+      "name": "Kid Cat",
+      "series": "Animal Crossing"
+    },
+    "0x02680001007d0502": {
+      "name": "Monique",
+      "series": "Animal Crossing"
+    },
+    "0x02690001011f0502": {
+      "name": "Tabby",
+      "series": "Animal Crossing"
+    },
+    "0x026a000101460502": {
+      "name": "Stinky",
+      "series": "Animal Crossing"
+    },
+    "0x026b000100e90502": {
+      "name": "Kitty",
+      "series": "Animal Crossing"
+    },
+    "0x026c000100c30502": {
+      "name": "Tom",
+      "series": "Animal Crossing"
+    },
+    "0x026d0001013f0502": {
+      "name": "Merry",
+      "series": "Animal Crossing"
+    },
+    "0x026e000100ba0502": {
+      "name": "Felicity",
+      "series": "Animal Crossing"
+    },
+    "0x026f000101900502": {
+      "name": "Lolly",
+      "series": "Animal Crossing"
+    },
+    "0x0270000100ff0502": {
+      "name": "Ankha",
+      "series": "Animal Crossing"
+    },
+    "0x02710001019b0502": {
+      "name": "Rudy",
+      "series": "Animal Crossing"
+    },
+    "0x0272000101860502": {
+      "name": "Katt",
+      "series": "Animal Crossing"
+    },
+    "0x027d000100630502": {
+      "name": "Bluebear",
+      "series": "Animal Crossing"
+    },
+    "0x027e000101690502": {
+      "name": "Maple",
+      "series": "Animal Crossing"
+    },
+    "0x027f000100b90502": {
+      "name": "Poncho",
+      "series": "Animal Crossing"
+    },
+    "0x0280000100830502": {
+      "name": "Pudge",
+      "series": "Animal Crossing"
+    },
+    "0x0281000101200502": {
+      "name": "Kody",
+      "series": "Animal Crossing"
+    },
+    "0x0282000101810502": {
+      "name": "Stitches",
+      "series": "Animal Crossing"
+    },
+    "0x0282000101d60502": {
+      "name": "Stitches - Amiibo Festival",
+      "series": "Animal Crossing"
+    },
+    "0x0283000100c70502": {
+      "name": "Vladimir",
+      "series": "Animal Crossing"
+    },
+    "0x0284000102fe0502": {
+      "name": "Murphy",
+      "series": "Animal Crossing"
+    },
+    "0x0286000103130502": {
+      "name": "Olive",
+      "series": "Animal Crossing"
+    },
+    "0x02870001005a0502": {
+      "name": "Cheri",
+      "series": "Animal Crossing"
+    },
+    "0x028a000102e90502": {
+      "name": "June",
+      "series": "Animal Crossing"
+    },
+    "0x028b000100e30502": {
+      "name": "Pekoe",
+      "series": "Animal Crossing"
+    },
+    "0x028c0001013e0502": {
+      "name": "Chester",
+      "series": "Animal Crossing"
+    },
+    "0x028d000101bd0502": {
+      "name": "Barold",
+      "series": "Animal Crossing"
+    },
+    "0x028e0001019e0502": {
+      "name": "Tammy",
+      "series": "Animal Crossing"
+    },
+    "0x028f0101031a0502": {
+      "name": "Marty",
+      "series": "Animal Crossing"
+    },
+    "0x0299000100950502": {
+      "name": "Goose",
+      "series": "Animal Crossing"
+    },
+    "0x029a000100ee0502": {
+      "name": "Benedict",
+      "series": "Animal Crossing"
+    },
+    "0x029b000100cb0502": {
+      "name": "Egbert",
+      "series": "Animal Crossing"
+    },
+    "0x029e0001013d0502": {
+      "name": "Ava",
+      "series": "Animal Crossing"
+    },
+    "0x02a2000101ba0502": {
+      "name": "Becky",
+      "series": "Animal Crossing"
+    },
+    "0x02a3000102ff0502": {
+      "name": "Plucky",
+      "series": "Animal Crossing"
+    },
+    "0x02a4000100720502": {
+      "name": "Knox",
+      "series": "Animal Crossing"
+    },
+    "0x02a50001018c0502": {
+      "name": "Broffina",
+      "series": "Animal Crossing"
+    },
+    "0x02a6000101240502": {
+      "name": "Ken",
+      "series": "Animal Crossing"
+    },
+    "0x02b1000100690502": {
+      "name": "Patty",
+      "series": "Animal Crossing"
+    },
+    "0x02b2000100c40502": {
+      "name": "Tipper",
+      "series": "Animal Crossing"
+    },
+    "0x02b70001030f0502": {
+      "name": "Norma",
+      "series": "Animal Crossing"
+    },
+    "0x02b80001019c0502": {
+      "name": "Naomi",
+      "series": "Animal Crossing"
+    },
+    "0x02c3000100dc0502": {
+      "name": "Alfonso",
+      "series": "Animal Crossing"
+    },
+    "0x02c4000100670502": {
+      "name": "Alli",
+      "series": "Animal Crossing"
+    },
+    "0x02c5000103080502": {
+      "name": "Boots",
+      "series": "Animal Crossing"
+    },
+    "0x02c7000101220502": {
+      "name": "Del",
+      "series": "Animal Crossing"
+    },
+    "0x02c9000100cd0502": {
+      "name": "Sly",
+      "series": "Animal Crossing"
+    },
+    "0x02ca000101ca0502": {
+      "name": "Gayle",
+      "series": "Animal Crossing"
+    },
+    "0x02cb000101360502": {
+      "name": "Drago",
+      "series": "Animal Crossing"
+    },
+    "0x02d6000100560502": {
+      "name": "Fauna",
+      "series": "Animal Crossing"
+    },
+    "0x02d7000101300502": {
+      "name": "Bam",
+      "series": "Animal Crossing"
+    },
+    "0x02d8000100e20502": {
+      "name": "Zell",
+      "series": "Animal Crossing"
+    },
+    "0x02d9000101c80502": {
+      "name": "Bruce",
+      "series": "Animal Crossing"
+    },
+    "0x02da000101330502": {
+      "name": "Deirdre",
+      "series": "Animal Crossing"
+    },
+    "0x02db0001005e0502": {
+      "name": "Lopez",
+      "series": "Animal Crossing"
+    },
+    "0x02dc000100be0502": {
+      "name": "Fuchsia",
+      "series": "Animal Crossing"
+    },
+    "0x02dd000100ea0502": {
+      "name": "Beau",
+      "series": "Animal Crossing"
+    },
+    "0x02de0001009c0502": {
+      "name": "Diana",
+      "series": "Animal Crossing"
+    },
+    "0x02df000101910502": {
+      "name": "Erik",
+      "series": "Animal Crossing"
+    },
+    "0x02e00101031d0502": {
+      "name": "Chelsea",
+      "series": "Animal Crossing"
+    },
+    "0x02ea000101800502": {
+      "name": "Goldie",
+      "series": "Animal Crossing"
+    },
+    "0x02ea000101d50502": {
+      "name": "Goldie - Amiibo Festival",
+      "series": "Animal Crossing"
+    },
+    "0x02eb000100de0502": {
+      "name": "Butch",
+      "series": "Animal Crossing"
+    },
+    "0x02ec000101c40502": {
+      "name": "Lucky",
+      "series": "Animal Crossing"
+    },
+    "0x02ed0001015a0502": {
+      "name": "Biskit",
+      "series": "Animal Crossing"
+    },
+    "0x02ee000101990502": {
+      "name": "Bones",
+      "series": "Animal Crossing"
+    },
+    "0x02ef000100580502": {
+      "name": "Portia",
+      "series": "Animal Crossing"
+    },
+    "0x02f0000100a70502": {
+      "name": "Walker",
+      "series": "Animal Crossing"
+    },
+    "0x02f1000101450502": {
+      "name": "Daisy",
+      "series": "Animal Crossing"
+    },
+    "0x02f2000100cc0502": {
+      "name": "Cookie",
+      "series": "Animal Crossing"
+    },
+    "0x02f3000102f90502": {
+      "name": "Maddie",
+      "series": "Animal Crossing"
+    },
+    "0x02f4000103050502": {
+      "name": "Bea",
+      "series": "Animal Crossing"
+    },
+    "0x02f8000101380502": {
+      "name": "Mac",
+      "series": "Animal Crossing"
+    },
+    "0x02f9000101020502": {
+      "name": "Marcel",
+      "series": "Animal Crossing"
+    },
+    "0x02fa000100970502": {
+      "name": "Benjamin",
+      "series": "Animal Crossing"
+    },
+    "0x02fb000100900502": {
+      "name": "Cherry",
+      "series": "Animal Crossing"
+    },
+    "0x02fc0001018f0502": {
+      "name": "Shep",
+      "series": "Animal Crossing"
+    },
+    "0x0307000100640502": {
+      "name": "Bill",
+      "series": "Animal Crossing"
+    },
+    "0x03080001014d0502": {
+      "name": "Joey",
+      "series": "Animal Crossing"
+    },
+    "0x0309000100c60502": {
+      "name": "Pate",
+      "series": "Animal Crossing"
+    },
+    "0x030a000101c70502": {
+      "name": "Maelle",
+      "series": "Animal Crossing"
+    },
+    "0x030b000100790502": {
+      "name": "Deena",
+      "series": "Animal Crossing"
+    },
+    "0x030c000101b80502": {
+      "name": "Pompom",
+      "series": "Animal Crossing"
+    },
+    "0x030d000101840502": {
+      "name": "Mallary",
+      "series": "Animal Crossing"
+    },
+    "0x030e0001012f0502": {
+      "name": "Freckles",
+      "series": "Animal Crossing"
+    },
+    "0x030f0001016d0502": {
+      "name": "Derwin",
+      "series": "Animal Crossing"
+    },
+    "0x0310000100f80502": {
+      "name": "Drake",
+      "series": "Animal Crossing"
+    },
+    "0x0311000100d60502": {
+      "name": "Scoot",
+      "series": "Animal Crossing"
+    },
+    "0x0312000103090502": {
+      "name": "Weber",
+      "series": "Animal Crossing"
+    },
+    "0x0313000101210502": {
+      "name": "Miranda",
+      "series": "Animal Crossing"
+    },
+    "0x0314000102f40502": {
+      "name": "Ketchup",
+      "series": "Animal Crossing"
+    },
+    "0x0316000101c00502": {
+      "name": "Gloria",
+      "series": "Animal Crossing"
+    },
+    "0x0317000100a60502": {
+      "name": "Molly",
+      "series": "Animal Crossing"
+    },
+    "0x03180001006c0502": {
+      "name": "Quillson",
+      "series": "Animal Crossing"
+    },
+    "0x0323000100760502": {
+      "name": "Opal",
+      "series": "Animal Crossing"
+    },
+    "0x0324000101890502": {
+      "name": "Dizzy",
+      "series": "Animal Crossing"
+    },
+    "0x03250001010a0502": {
+      "name": "Big Top",
+      "series": "Animal Crossing"
+    },
+    "0x0326000101390502": {
+      "name": "Eloise",
+      "series": "Animal Crossing"
+    },
+    "0x0327000101c30502": {
+      "name": "Margie",
+      "series": "Animal Crossing"
+    },
+    "0x0328000102eb0502": {
+      "name": "Paolo",
+      "series": "Animal Crossing"
+    },
+    "0x03290001009d0502": {
+      "name": "Axel",
+      "series": "Animal Crossing"
+    },
+    "0x032a000103070502": {
+      "name": "Ellie",
+      "series": "Animal Crossing"
+    },
+    "0x032c000101480502": {
+      "name": "Tucker",
+      "series": "Animal Crossing"
+    },
+    "0x032d000100bc0502": {
+      "name": "Tia",
+      "series": "Animal Crossing"
+    },
+    "0x032e0101031c0502": {
+      "name": "Chai",
+      "series": "Animal Crossing"
+    },
+    "0x03380001011d0502": {
+      "name": "Lily",
+      "series": "Animal Crossing"
+    },
+    "0x0339000101b10502": {
+      "name": "Ribbot",
+      "series": "Animal Crossing"
+    },
+    "0x033a000101cc0502": {
+      "name": "Frobert",
+      "series": "Animal Crossing"
+    },
+    "0x033b000100fa0502": {
+      "name": "Camofrog",
+      "series": "Animal Crossing"
+    },
+    "0x033c000101000502": {
+      "name": "Drift",
+      "series": "Animal Crossing"
+    },
+    "0x033d0001013a0502": {
+      "name": "Wart Jr.",
+      "series": "Animal Crossing"
+    },
+    "0x033e000101a20502": {
+      "name": "Puddles",
+      "series": "Animal Crossing"
+    },
+    "0x033f0001008f0502": {
+      "name": "Jeremiah",
+      "series": "Animal Crossing"
+    },
+    "0x03410001030e0502": {
+      "name": "Tad",
+      "series": "Animal Crossing"
+    },
+    "0x0342000101280502": {
+      "name": "Cousteau",
+      "series": "Animal Crossing"
+    },
+    "0x0343000102ef0502": {
+      "name": "Huck",
+      "series": "Animal Crossing"
+    },
+    "0x0344000100c50502": {
+      "name": "Prince",
+      "series": "Animal Crossing"
+    },
+    "0x03450001005f0502": {
+      "name": "Jambette",
+      "series": "Animal Crossing"
+    },
+    "0x0347000103020502": {
+      "name": "Raddle",
+      "series": "Animal Crossing"
+    },
+    "0x03480001006b0502": {
+      "name": "Gigi",
+      "series": "Animal Crossing"
+    },
+    "0x03490001018d0502": {
+      "name": "Croque",
+      "series": "Animal Crossing"
+    },
+    "0x034a000101430502": {
+      "name": "Diva",
+      "series": "Animal Crossing"
+    },
+    "0x034b0001009f0502": {
+      "name": "Henry",
+      "series": "Animal Crossing"
+    },
+    "0x0356000101350502": {
+      "name": "Chevre",
+      "series": "Animal Crossing"
+    },
+    "0x0357000100eb0502": {
+      "name": "Nan",
+      "series": "Animal Crossing"
+    },
+    "0x0358000102fa0502": {
+      "name": "Billy",
+      "series": "Animal Crossing"
+    },
+    "0x035a000100850502": {
+      "name": "Gruff",
+      "series": "Animal Crossing"
+    },
+    "0x035c000101290502": {
+      "name": "Velma",
+      "series": "Animal Crossing"
+    },
+    "0x035d000100c90502": {
+      "name": "Kidd",
+      "series": "Animal Crossing"
+    },
+    "0x035e0001018e0502": {
+      "name": "Pashmina",
+      "series": "Animal Crossing"
+    },
+    "0x0369000100d30502": {
+      "name": "Cesar",
+      "series": "Animal Crossing"
+    },
+    "0x036a0001019d0502": {
+      "name": "Peewee",
+      "series": "Animal Crossing"
+    },
+    "0x036b0001018b0502": {
+      "name": "Boone",
+      "series": "Animal Crossing"
+    },
+    "0x036d000103040502": {
+      "name": "Louie",
+      "series": "Animal Crossing"
+    },
+    "0x036e000102fb0502": {
+      "name": "Boyd",
+      "series": "Animal Crossing"
+    },
+    "0x03700001015d0502": {
+      "name": "Violet",
+      "series": "Animal Crossing"
+    },
+    "0x03710001005c0502": {
+      "name": "Al",
+      "series": "Animal Crossing"
+    },
+    "0x03720001010b0502": {
+      "name": "Rocket",
+      "series": "Animal Crossing"
+    },
+    "0x0373000101340502": {
+      "name": "Hans",
+      "series": "Animal Crossing"
+    },
+    "0x0374010103190502": {
+      "name": "Rilla",
+      "series": "Animal Crossing"
+    },
+    "0x037e000101560502": {
+      "name": "Hamlet",
+      "series": "Animal Crossing"
+    },
+    "0x037f000101aa0502": {
+      "name": "Apple",
+      "series": "Animal Crossing"
+    },
+    "0x0380000101870502": {
+      "name": "Graham",
+      "series": "Animal Crossing"
+    },
+    "0x0381000100d50502": {
+      "name": "Rodney",
+      "series": "Animal Crossing"
+    },
+    "0x03820001016b0502": {
+      "name": "Soleil",
+      "series": "Animal Crossing"
+    },
+    "0x03830001009b0502": {
+      "name": "Clay",
+      "series": "Animal Crossing"
+    },
+    "0x0384000100860502": {
+      "name": "Flurry",
+      "series": "Animal Crossing"
+    },
+    "0x0385000101060502": {
+      "name": "Hamphrey",
+      "series": "Animal Crossing"
+    },
+    "0x0390000101850502": {
+      "name": "Rocco",
+      "series": "Animal Crossing"
+    },
+    "0x0392000101270502": {
+      "name": "Bubbles",
+      "series": "Animal Crossing"
+    },
+    "0x0393000100a00502": {
+      "name": "Bertha",
+      "series": "Animal Crossing"
+    },
+    "0x0394000100890502": {
+      "name": "Biff",
+      "series": "Animal Crossing"
+    },
+    "0x0395000102fc0502": {
+      "name": "Bitty",
+      "series": "Animal Crossing"
+    },
+    "0x0398000100bf0502": {
+      "name": "Harry",
+      "series": "Animal Crossing"
+    },
+    "0x0399000101c20502": {
+      "name": "Hippeux",
+      "series": "Animal Crossing"
+    },
+    "0x03a40001014f0502": {
+      "name": "Buck",
+      "series": "Animal Crossing"
+    },
+    "0x03a50001015b0502": {
+      "name": "Victoria",
+      "series": "Animal Crossing"
+    },
+    "0x03a6000100c80502": {
+      "name": "Savannah",
+      "series": "Animal Crossing"
+    },
+    "0x03a7000101a10502": {
+      "name": "Elmer",
+      "series": "Animal Crossing"
+    },
+    "0x03a8000100910502": {
+      "name": "Roscoe",
+      "series": "Animal Crossing"
+    },
+    "0x03a9000100710502": {
+      "name": "Winnie",
+      "series": "Animal Crossing"
+    },
+    "0x03aa000100e60502": {
+      "name": "Ed",
+      "series": "Animal Crossing"
+    },
+    "0x03ab000103160502": {
+      "name": "Cleo",
+      "series": "Animal Crossing"
+    },
+    "0x03ac000101880502": {
+      "name": "Peaches",
+      "series": "Animal Crossing"
+    },
+    "0x03ad000101b20502": {
+      "name": "Annalise",
+      "series": "Animal Crossing"
+    },
+    "0x03ae000100870502": {
+      "name": "Clyde",
+      "series": "Animal Crossing"
+    },
+    "0x03af0001012c0502": {
+      "name": "Colton",
+      "series": "Animal Crossing"
+    },
+    "0x03b0000101a90502": {
+      "name": "Papi",
+      "series": "Animal Crossing"
+    },
+    "0x03b1000100f00502": {
+      "name": "Julian",
+      "series": "Animal Crossing"
+    },
+    "0x03bc0001008a0502": {
+      "name": "Yuka",
+      "series": "Animal Crossing"
+    },
+    "0x03bd000100f90502": {
+      "name": "Alice",
+      "series": "Animal Crossing"
+    },
+    "0x03be000101980502": {
+      "name": "Melba",
+      "series": "Animal Crossing"
+    },
+    "0x03bf000101bc0502": {
+      "name": "Sydney",
+      "series": "Animal Crossing"
+    },
+    "0x03c0000103100502": {
+      "name": "Gonzo",
+      "series": "Animal Crossing"
+    },
+    "0x03c1000100bb0502": {
+      "name": "Ozzie",
+      "series": "Animal Crossing"
+    },
+    "0x03c40001012b0502": {
+      "name": "Canberra",
+      "series": "Animal Crossing"
+    },
+    "0x03c50001015c0502": {
+      "name": "Lyman",
+      "series": "Animal Crossing"
+    },
+    "0x03c6000100930502": {
+      "name": "Eugene",
+      "series": "Animal Crossing"
+    },
+    "0x03d1000100c20502": {
+      "name": "Kitt",
+      "series": "Animal Crossing"
+    },
+    "0x03d2000100e50502": {
+      "name": "Mathilda",
+      "series": "Animal Crossing"
+    },
+    "0x03d3000102f30502": {
+      "name": "Carrie",
+      "series": "Animal Crossing"
+    },
+    "0x03d6000101570502": {
+      "name": "Astrid",
+      "series": "Animal Crossing"
+    },
+    "0x03d7000101b40502": {
+      "name": "Sylvia",
+      "series": "Animal Crossing"
+    },
+    "0x03d9000101a50502": {
+      "name": "Walt",
+      "series": "Animal Crossing"
+    },
+    "0x03da000101510502": {
+      "name": "Rooney",
+      "series": "Animal Crossing"
+    },
+    "0x03db0001006d0502": {
+      "name": "Marcie",
+      "series": "Animal Crossing"
+    },
+    "0x03e6000100ec0502": {
+      "name": "Bud",
+      "series": "Animal Crossing"
+    },
+    "0x03e70001012a0502": {
+      "name": "Elvis",
+      "series": "Animal Crossing"
+    },
+    "0x03e8000102f50502": {
+      "name": "Rex",
+      "series": "Animal Crossing"
+    },
+    "0x03ea0001030b0502": {
+      "name": "Leopold",
+      "series": "Animal Crossing"
+    },
+    "0x03ec000101830502": {
+      "name": "Mott",
+      "series": "Animal Crossing"
+    },
+    "0x03ed000101a30502": {
+      "name": "Rory",
+      "series": "Animal Crossing"
+    },
+    "0x03ee0001008b0502": {
+      "name": "Lionel",
+      "series": "Animal Crossing"
+    },
+    "0x03fa000100d00502": {
+      "name": "Nana",
+      "series": "Animal Crossing"
+    },
+    "0x03fb000101cf0502": {
+      "name": "Simon",
+      "series": "Animal Crossing"
+    },
+    "0x03fc000101470502": {
+      "name": "Tammi",
+      "series": "Animal Crossing"
+    },
+    "0x03fd000101580502": {
+      "name": "Monty",
+      "series": "Animal Crossing"
+    },
+    "0x03fe000101a40502": {
+      "name": "Elise",
+      "series": "Animal Crossing"
+    },
+    "0x03ff000100f40502": {
+      "name": "Flip",
+      "series": "Animal Crossing"
+    },
+    "0x04000001006f0502": {
+      "name": "Shari",
+      "series": "Animal Crossing"
+    },
+    "0x0401000100660502": {
+      "name": "Deli",
+      "series": "Animal Crossing"
+    },
+    "0x040c000101590502": {
+      "name": "Dora",
+      "series": "Animal Crossing"
+    },
+    "0x040d000100780502": {
+      "name": "Limberg",
+      "series": "Animal Crossing"
+    },
+    "0x040e000100880502": {
+      "name": "Bella",
+      "series": "Animal Crossing"
+    },
+    "0x040f000101500502": {
+      "name": "Bree",
+      "series": "Animal Crossing"
+    },
+    "0x04100001007f0502": {
+      "name": "Samson",
+      "series": "Animal Crossing"
+    },
+    "0x0411000101ab0502": {
+      "name": "Rod",
+      "series": "Animal Crossing"
+    },
+    "0x04140001030a0502": {
+      "name": "Candi",
+      "series": "Animal Crossing"
+    },
+    "0x0415000101bb0502": {
+      "name": "Rizzo",
+      "series": "Animal Crossing"
+    },
+    "0x0416000100fb0502": {
+      "name": "Anicotti",
+      "series": "Animal Crossing"
+    },
+    "0x0418000100d80502": {
+      "name": "Broccolo",
+      "series": "Animal Crossing"
+    },
+    "0x041a000100e00502": {
+      "name": "Moose",
+      "series": "Animal Crossing"
+    },
+    "0x041b000100f10502": {
+      "name": "Bettina",
+      "series": "Animal Crossing"
+    },
+    "0x041c000101410502": {
+      "name": "Greta",
+      "series": "Animal Crossing"
+    },
+    "0x041d0001018a0502": {
+      "name": "Penelope",
+      "series": "Animal Crossing"
+    },
+    "0x041e0001015f0502": {
+      "name": "Chadder",
+      "series": "Animal Crossing"
+    },
+    "0x0429000100700502": {
+      "name": "Octavian",
+      "series": "Animal Crossing"
+    },
+    "0x042a0001012d0502": {
+      "name": "Marina",
+      "series": "Animal Crossing"
+    },
+    "0x042b000101af0502": {
+      "name": "Zucker",
+      "series": "Animal Crossing"
+    },
+    "0x0436000101940502": {
+      "name": "Queenie",
+      "series": "Animal Crossing"
+    },
+    "0x0437000101050502": {
+      "name": "Gladys",
+      "series": "Animal Crossing"
+    },
+    "0x0438000103000502": {
+      "name": "Sandy",
+      "series": "Animal Crossing"
+    },
+    "0x0439000103110502": {
+      "name": "Sprocket",
+      "series": "Animal Crossing"
+    },
+    "0x043b000103030502": {
+      "name": "Julia",
+      "series": "Animal Crossing"
+    },
+    "0x043c000101cb0502": {
+      "name": "Cranston",
+      "series": "Animal Crossing"
+    },
+    "0x043d0001007c0502": {
+      "name": "Phil",
+      "series": "Animal Crossing"
+    },
+    "0x043e000101490502": {
+      "name": "Blanche",
+      "series": "Animal Crossing"
+    },
+    "0x043f000101550502": {
+      "name": "Flora",
+      "series": "Animal Crossing"
+    },
+    "0x0440000100ca0502": {
+      "name": "Phoebe",
+      "series": "Animal Crossing"
+    },
+    "0x044b0001016c0502": {
+      "name": "Apollo",
+      "series": "Animal Crossing"
+    },
+    "0x044c0001008e0502": {
+      "name": "Amelia",
+      "series": "Animal Crossing"
+    },
+    "0x044d000101930502": {
+      "name": "Pierce",
+      "series": "Animal Crossing"
+    },
+    "0x044e000103150502": {
+      "name": "Buzz",
+      "series": "Animal Crossing"
+    },
+    "0x0450000100cf0502": {
+      "name": "Avery",
+      "series": "Animal Crossing"
+    },
+    "0x04510001015e0502": {
+      "name": "Frank",
+      "series": "Animal Crossing"
+    },
+    "0x0452000100730502": {
+      "name": "Sterling",
+      "series": "Animal Crossing"
+    },
+    "0x0453000101040502": {
+      "name": "Keaton",
+      "series": "Animal Crossing"
+    },
+    "0x0454000101ae0502": {
+      "name": "Celia",
+      "series": "Animal Crossing"
+    },
+    "0x045f000101a80502": {
+      "name": "Aurora",
+      "series": "Animal Crossing"
+    },
+    "0x0460000100a50502": {
+      "name": "Roald",
+      "series": "Animal Crossing"
+    },
+    "0x0461000101610502": {
+      "name": "Cube",
+      "series": "Animal Crossing"
+    },
+    "0x0462000100f60502": {
+      "name": "Hopper",
+      "series": "Animal Crossing"
+    },
+    "0x0463000101310502": {
+      "name": "Friga",
+      "series": "Animal Crossing"
+    },
+    "0x0464000100c00502": {
+      "name": "Gwen",
+      "series": "Animal Crossing"
+    },
+    "0x04650001006e0502": {
+      "name": "Puck",
+      "series": "Animal Crossing"
+    },
+    "0x0468000102f20502": {
+      "name": "Wade",
+      "series": "Animal Crossing"
+    },
+    "0x0469000101640502": {
+      "name": "Boomer",
+      "series": "Animal Crossing"
+    },
+    "0x046a000101d00502": {
+      "name": "Iggly",
+      "series": "Animal Crossing"
+    },
+    "0x046b000101970502": {
+      "name": "Tex",
+      "series": "Animal Crossing"
+    },
+    "0x046c0001008c0502": {
+      "name": "Flo",
+      "series": "Animal Crossing"
+    },
+    "0x046d000100f30502": {
+      "name": "Sprinkle",
+      "series": "Animal Crossing"
+    },
+    "0x0478000101630502": {
+      "name": "Curly",
+      "series": "Animal Crossing"
+    },
+    "0x0479000100920502": {
+      "name": "Truffles",
+      "series": "Animal Crossing"
+    },
+    "0x047a000100600502": {
+      "name": "Rasher",
+      "series": "Animal Crossing"
+    },
+    "0x047b000100f50502": {
+      "name": "Hugh",
+      "series": "Animal Crossing"
+    },
+    "0x047c000101a00502": {
+      "name": "Lucy",
+      "series": "Animal Crossing"
+    },
+    "0x047d0001012e0502": {
+      "name": "Spork/Crackle",
+      "series": "Animal Crossing"
+    },
+    "0x04800001008d0502": {
+      "name": "Cobb",
+      "series": "Animal Crossing"
+    },
+    "0x0481000102f10502": {
+      "name": "Boris",
+      "series": "Animal Crossing"
+    },
+    "0x0482000102fd0502": {
+      "name": "Maggie",
+      "series": "Animal Crossing"
+    },
+    "0x0483000101b00502": {
+      "name": "Peggy",
+      "series": "Animal Crossing"
+    },
+    "0x04850001014c0502": {
+      "name": "Gala",
+      "series": "Animal Crossing"
+    },
+    "0x0486000100fc0502": {
+      "name": "Chops",
+      "series": "Animal Crossing"
+    },
+    "0x0487000101bf0502": {
+      "name": "Kevin",
+      "series": "Animal Crossing"
+    },
+    "0x0488000100980502": {
+      "name": "Pancetti",
+      "series": "Animal Crossing"
+    },
+    "0x0489000100ef0502": {
+      "name": "Agnes",
+      "series": "Animal Crossing"
+    },
+    "0x04940001009a0502": {
+      "name": "Bunnie",
+      "series": "Animal Crossing"
+    },
+    "0x0495000101920502": {
+      "name": "Dotty",
+      "series": "Animal Crossing"
+    },
+    "0x0496000100d90502": {
+      "name": "Coco",
+      "series": "Animal Crossing"
+    },
+    "0x04970001007a0502": {
+      "name": "Snake",
+      "series": "Animal Crossing"
+    },
+    "0x04980001014a0502": {
+      "name": "Gaston",
+      "series": "Animal Crossing"
+    },
+    "0x0499000100df0502": {
+      "name": "Gabi",
+      "series": "Animal Crossing"
+    },
+    "0x049a0001014e0502": {
+      "name": "Pippy",
+      "series": "Animal Crossing"
+    },
+    "0x049b000100610502": {
+      "name": "Tiffany",
+      "series": "Animal Crossing"
+    },
+    "0x049c000101400502": {
+      "name": "Genji",
+      "series": "Animal Crossing"
+    },
+    "0x049d000100ed0502": {
+      "name": "Ruby",
+      "series": "Animal Crossing"
+    },
+    "0x049e000101b70502": {
+      "name": "Doc",
+      "series": "Animal Crossing"
+    },
+    "0x049f000103010502": {
+      "name": "Claude",
+      "series": "Animal Crossing"
+    },
+    "0x04a00001016e0502": {
+      "name": "Francine",
+      "series": "Animal Crossing"
+    },
+    "0x04a10001016f0502": {
+      "name": "Chrissy",
+      "series": "Animal Crossing"
+    },
+    "0x04a2000102e80502": {
+      "name": "Hopkins",
+      "series": "Animal Crossing"
+    },
+    "0x04a3000101c90502": {
+      "name": "OHare",
+      "series": "Animal Crossing"
+    },
+    "0x04a4000100d40502": {
+      "name": "Carmen",
+      "series": "Animal Crossing"
+    },
+    "0x04a5000100740502": {
+      "name": "Bonbon",
+      "series": "Animal Crossing"
+    },
+    "0x04a6000100a30502": {
+      "name": "Cole",
+      "series": "Animal Crossing"
+    },
+    "0x04a7000101a60502": {
+      "name": "Mira",
+      "series": "Animal Crossing"
+    },
+    "0x04a80101031e0502": {
+      "name": "Toby",
+      "series": "Animal Crossing"
+    },
+    "0x04b2000101b90502": {
+      "name": "Tank",
+      "series": "Animal Crossing"
+    },
+    "0x04b3000100dd0502": {
+      "name": "Rhonda",
+      "series": "Animal Crossing"
+    },
+    "0x04b40001030c0502": {
+      "name": "Spike",
+      "series": "Animal Crossing"
+    },
+    "0x04b6000102ec0502": {
+      "name": "Hornsby",
+      "series": "Animal Crossing"
+    },
+    "0x04b9000101600502": {
+      "name": "Merengue",
+      "series": "Animal Crossing"
+    },
+    "0x04ba0001005d0502": {
+      "name": "Renée",
+      "series": "Animal Crossing"
+    },
+    "0x04c5000101010502": {
+      "name": "Vesta",
+      "series": "Animal Crossing"
+    },
+    "0x04c6000101670502": {
+      "name": "Baabara",
+      "series": "Animal Crossing"
+    },
+    "0x04c7000100940502": {
+      "name": "Eunice",
+      "series": "Animal Crossing"
+    },
+    "0x04c8000102ed0502": {
+      "name": "Stella",
+      "series": "Animal Crossing"
+    },
+    "0x04c90001030d0502": {
+      "name": "Cashmere",
+      "series": "Animal Crossing"
+    },
+    "0x04cc000100a40502": {
+      "name": "Willow",
+      "series": "Animal Crossing"
+    },
+    "0x04cd000101520502": {
+      "name": "Curlos",
+      "series": "Animal Crossing"
+    },
+    "0x04ce000100db0502": {
+      "name": "Wendy",
+      "series": "Animal Crossing"
+    },
+    "0x04cf000100e10502": {
+      "name": "Timbra",
+      "series": "Animal Crossing"
+    },
+    "0x04d0000101960502": {
+      "name": "Frita",
+      "series": "Animal Crossing"
+    },
+    "0x04d10001009e0502": {
+      "name": "Muffy",
+      "series": "Animal Crossing"
+    },
+    "0x04d2000101a70502": {
+      "name": "Pietro",
+      "series": "Animal Crossing"
+    },
+    "0x04d30101031b0502": {
+      "name": "Étoile",
+      "series": "Animal Crossing"
+    },
+    "0x04dd000100a20502": {
+      "name": "Peanut",
+      "series": "Animal Crossing"
+    },
+    "0x04de000100ce0502": {
+      "name": "Blaire",
+      "series": "Animal Crossing"
+    },
+    "0x04df000100e80502": {
+      "name": "Filbert",
+      "series": "Animal Crossing"
+    },
+    "0x04e0000100f70502": {
+      "name": "Pecan",
+      "series": "Animal Crossing"
+    },
+    "0x04e1000101be0502": {
+      "name": "Nibbles",
+      "series": "Animal Crossing"
+    },
+    "0x04e2000101090502": {
+      "name": "Agent S",
+      "series": "Animal Crossing"
+    },
+    "0x04e3000101650502": {
+      "name": "Caroline",
+      "series": "Animal Crossing"
+    },
+    "0x04e4000101b60502": {
+      "name": "Sally",
+      "series": "Animal Crossing"
+    },
+    "0x04e5000101ad0502": {
+      "name": "Static",
+      "series": "Animal Crossing"
+    },
+    "0x04e6000100820502": {
+      "name": "Mint",
+      "series": "Animal Crossing"
+    },
+    "0x04e7000101320502": {
+      "name": "Ricky",
+      "series": "Animal Crossing"
+    },
+    "0x04e8000101ce0502": {
+      "name": "Cally",
+      "series": "Animal Crossing"
+    },
+    "0x04ea000103180502": {
+      "name": "Tasha",
+      "series": "Animal Crossing"
+    },
+    "0x04eb000102f00502": {
+      "name": "Sylvana",
+      "series": "Animal Crossing"
+    },
+    "0x04ec000100770502": {
+      "name": "Poppy",
+      "series": "Animal Crossing"
+    },
+    "0x04ed000100620502": {
+      "name": "Sheldon",
+      "series": "Animal Crossing"
+    },
+    "0x04ee0001014b0502": {
+      "name": "Marshal",
+      "series": "Animal Crossing"
+    },
+    "0x04ef0001013b0502": {
+      "name": "Hazel",
+      "series": "Animal Crossing"
+    },
+    "0x04fa000101680502": {
+      "name": "Rolf",
+      "series": "Animal Crossing"
+    },
+    "0x04fb000101c60502": {
+      "name": "Rowan",
+      "series": "Animal Crossing"
+    },
+    "0x04fc000102ee0502": {
+      "name": "Tybalt",
+      "series": "Animal Crossing"
+    },
+    "0x04fd0001007b0502": {
+      "name": "Bangle",
+      "series": "Animal Crossing"
+    },
+    "0x04fe000100590502": {
+      "name": "Leonardo",
+      "series": "Animal Crossing"
+    },
+    "0x04ff000101620502": {
+      "name": "Claudia",
+      "series": "Animal Crossing"
+    },
+    "0x0500000100e70502": {
+      "name": "Bianca",
+      "series": "Animal Crossing"
+    },
+    "0x050b000100990502": {
+      "name": "Chief",
+      "series": "Animal Crossing"
+    },
+    "0x050c000101c10502": {
+      "name": "Lobo",
+      "series": "Animal Crossing"
+    },
+    "0x050d000101420502": {
+      "name": "Wolfgang",
+      "series": "Animal Crossing"
+    },
+    "0x050e000100d70502": {
+      "name": "Whitney",
+      "series": "Animal Crossing"
+    },
+    "0x050f000103140502": {
+      "name": "Dobie",
+      "series": "Animal Crossing"
+    },
+    "0x0510000101070502": {
+      "name": "Freya",
+      "series": "Animal Crossing"
+    },
+    "0x0511000101950502": {
+      "name": "Fang",
+      "series": "Animal Crossing"
+    },
+    "0x0513000102e70502": {
+      "name": "Vivian",
+      "series": "Animal Crossing"
+    },
+    "0x0514000101530502": {
+      "name": "Skye",
+      "series": "Animal Crossing"
+    },
+    "0x05150001005b0502": {
+      "name": "Kyle",
+      "series": "Animal Crossing"
+    },
+    "0x0580000000050002": {
+      "name": "Fox",
+      "series": "Super Smash Bros."
+    },
+    "0x05810000001c0002": {
+      "name": "Falco",
+      "series": "Super Smash Bros."
+    },
+    "0x05840000037e0002": {
+      "name": "Wolf",
+      "series": "Super Smash Bros."
+    },
+    "0x05c0000000060002": {
+      "name": "Samus",
+      "series": "Super Smash Bros."
+    },
+    "0x05c0000003651302": {
+      "name": "Samus Aran",
+      "series": "Metroid"
+    },
+    "0x05c0000004121302": {
+      "name": "Samus - Metroid Dread",
+      "series": "Metroid"
+    },
+    "0x05c00100001d0002": {
+      "name": "Zero Suit Samus",
+      "series": "Super Smash Bros."
+    },
+    "0x05c1000003661302": {
+      "name": "Metroid",
+      "series": "Metroid"
+    },
+    "0x05c20000037f0002": {
+      "name": "Ridley",
+      "series": "Super Smash Bros."
+    },
+    "0x05c3000003800002": {
+      "name": "Dark Samus",
+      "series": "Super Smash Bros."
+    },
+    "0x05c4000004131302": {
+      "name": "E.M.M.I.",
+      "series": "Metroid"
+    },
+    "0x0600000000120002": {
+      "name": "Captain Falcon",
+      "series": "Super Smash Bros."
+    },
+    "0x06400100001e0002": {
+      "name": "Olimar",
+      "series": "Super Smash Bros."
+    },
+    "0x06420000035f1102": {
+      "name": "Pikmin",
+      "series": "Pikmin"
+    },
+    "0x06c00000000f0002": {
+      "name": "Little Mac",
+      "series": "Super Smash Bros."
+    },
+    "0x0700000000070002": {
+      "name": "Wii Fit Trainer",
+      "series": "Super Smash Bros."
+    },
+    "0x0740000000100002": {
+      "name": "Pit",
+      "series": "Super Smash Bros."
+    },
+    "0x0741000000200002": {
+      "name": "Dark Pit",
+      "series": "Super Smash Bros."
+    },
+    "0x07420000001f0002": {
+      "name": "Palutena",
+      "series": "Super Smash Bros."
+    },
+    "0x07800000002d0002": {
+      "name": "Mr. Game & Watch",
+      "series": "Super Smash Bros."
+    },
+    "0x07810000002e0002": {
+      "name": "R.O.B. - Famicom",
+      "series": "Super Smash Bros."
+    },
+    "0x0781000000330002": {
+      "name": "R.O.B. - NES",
+      "series": "Super Smash Bros."
+    },
+    "0x07820000002f0002": {
+      "name": "Duck Hunt",
+      "series": "Super Smash Bros."
+    },
+    "0x078f000003810002": {
+      "name": "Ice Climbers",
+      "series": "Super Smash Bros."
+    },
+    "0x07c0000000210002": {
+      "name": "Mii Brawler",
+      "series": "Super Smash Bros."
+    },
+    "0x07c0010000220002": {
+      "name": "Mii Swordfighter",
+      "series": "Super Smash Bros."
+    },
+    "0x07c0020000230002": {
+      "name": "Mii Gunner",
+      "series": "Super Smash Bros."
+    },
+    "0x08000100003e0402": {
+      "name": "Inkling Girl",
+      "series": "Splatoon"
+    },
+    "0x08000100025f0402": {
+      "name": "Inkling Girl - Lime Green",
+      "series": "Splatoon"
+    },
+    "0x0800010003690402": {
+      "name": "Inkling Girl - Neon Pink",
+      "series": "Splatoon"
+    },
+    "0x0800010003820002": {
+      "name": "Inkling",
+      "series": "Super Smash Bros."
+    },
+    "0x0800010004150402": {
+      "name": "Inkling - Yellow",
+      "series": "Splatoon"
+    },
+    "0x08000200003f0402": {
+      "name": "Inkling Boy",
+      "series": "Splatoon"
+    },
+    "0x0800020002600402": {
+      "name": "Inkling Boy - Purple",
+      "series": "Splatoon"
+    },
+    "0x08000200036a0402": {
+      "name": "Inkling Boy - Neon Green",
+      "series": "Splatoon"
+    },
+    "0x0800030000400402": {
+      "name": "Inkling Squid",
+      "series": "Splatoon"
+    },
+    "0x0800030002610402": {
+      "name": "Inkling Squid - Orange",
+      "series": "Splatoon"
+    },
+    "0x08000300036b0402": {
+      "name": "Inkling Squid - Neon Purple",
+      "series": "Splatoon"
+    },
+    "0x08010000025d0402": {
+      "name": "Callie",
+      "series": "Splatoon"
+    },
+    "0x08020000025e0402": {
+      "name": "Marie",
+      "series": "Splatoon"
+    },
+    "0x0803000003760402": {
+      "name": "Pearl",
+      "series": "Splatoon"
+    },
+    "0x0804000003770402": {
+      "name": "Marina",
+      "series": "Splatoon"
+    },
+    "0x08050100038e0402": {
+      "name": "Octoling Girl",
+      "series": "Splatoon"
+    },
+    "0x08050200038f0402": {
+      "name": "Octoling Boy",
+      "series": "Splatoon"
+    },
+    "0x08050200041b0402": {
+      "name": "Octoling - Blue",
+      "series": "Splatoon"
+    },
+    "0x0805030003900402": {
+      "name": "Octoling Octopus",
+      "series": "Splatoon"
+    },
+    "0x08060100041c0402": {
+      "name": "Smallfry",
+      "series": "Splatoon"
+    },
+    "0x0a00000103ab0502": {
+      "name": "Orville",
+      "series": "Animal Crossing"
+    },
+    "0x0a01000103ac0502": {
+      "name": "Wilbur",
+      "series": "Animal Crossing"
+    },
+    "0x0a02000103b30502": {
+      "name": "C.J.",
+      "series": "Animal Crossing"
+    },
+    "0x0a03000103b40502": {
+      "name": "Flick",
+      "series": "Animal Crossing"
+    },
+    "0x0a04000103b50502": {
+      "name": "Daisy Mae",
+      "series": "Animal Crossing"
+    },
+    "0x0a05000103b80502": {
+      "name": "Harvey",
+      "series": "Animal Crossing"
+    },
+    "0x0a06000103ba0502": {
+      "name": "Wisp",
+      "series": "Animal Crossing"
+    },
+    "0x0a07000103bc0502": {
+      "name": "Niko",
+      "series": "Animal Crossing"
+    },
+    "0x0a08000103bd0502": {
+      "name": "Wardell",
+      "series": "Animal Crossing"
+    },
+    "0x0a09000103c00502": {
+      "name": "Sherb",
+      "series": "Animal Crossing"
+    },
+    "0x0a0a000103c10502": {
+      "name": "Megan",
+      "series": "Animal Crossing"
+    },
+    "0x0a0b000103c20502": {
+      "name": "Dom",
+      "series": "Animal Crossing"
+    },
+    "0x0a0c000103c30502": {
+      "name": "Audie",
+      "series": "Animal Crossing"
+    },
+    "0x0a0d000103c40502": {
+      "name": "Cyd",
+      "series": "Animal Crossing"
+    },
+    "0x0a0e000103c50502": {
+      "name": "Judy",
+      "series": "Animal Crossing"
+    },
+    "0x0a0f000103c60502": {
+      "name": "Raymond",
+      "series": "Animal Crossing"
+    },
+    "0x0a10000103c70502": {
+      "name": "Reneigh",
+      "series": "Animal Crossing"
+    },
+    "0x0a11000103c80502": {
+      "name": "Sasha",
+      "series": "Animal Crossing"
+    },
+    "0x0a12000103c90502": {
+      "name": "Ione",
+      "series": "Animal Crossing"
+    },
+    "0x0a13000103ca0502": {
+      "name": "Tiansheng",
+      "series": "Animal Crossing"
+    },
+    "0x0a14000103cb0502": {
+      "name": "Shino",
+      "series": "Animal Crossing"
+    },
+    "0x0a15000103cc0502": {
+      "name": "Marlo",
+      "series": "Animal Crossing"
+    },
+    "0x0a16000103cd0502": {
+      "name": "Petri",
+      "series": "Animal Crossing"
+    },
+    "0x0a17000103ce0502": {
+      "name": "Cephalobot",
+      "series": "Animal Crossing"
+    },
+    "0x0a18000103cf0502": {
+      "name": "Quinn",
+      "series": "Animal Crossing"
+    },
+    "0x0a19000103d00502": {
+      "name": "Chabwick",
+      "series": "Animal Crossing"
+    },
+    "0x0a1a000103d10502": {
+      "name": "Zoe",
+      "series": "Animal Crossing"
+    },
+    "0x0a1b000103d20502": {
+      "name": "Ace",
+      "series": "Animal Crossing"
+    },
+    "0x0a1c000103d30502": {
+      "name": "Rio",
+      "series": "Animal Crossing"
+    },
+    "0x0a1d000103d40502": {
+      "name": "Frett",
+      "series": "Animal Crossing"
+    },
+    "0x0a1e000103d50502": {
+      "name": "Azalea",
+      "series": "Animal Crossing"
+    },
+    "0x0a1f000103d60502": {
+      "name": "Roswell",
+      "series": "Animal Crossing"
+    },
+    "0x0a20000103d70502": {
+      "name": "Faith",
+      "series": "Animal Crossing"
+    },
+    "0x0a400000041d0002": {
+      "name": "Min Min",
+      "series": "Super Smash Bros."
+    },
+    "0x1902000003830002": {
+      "name": "Ivysaur",
+      "series": "Super Smash Bros."
+    },
+    "0x1906000000240002": {
+      "name": "Charizard",
+      "series": "Super Smash Bros."
+    },
+    "0x1907000003840002": {
+      "name": "Squirtle",
+      "series": "Super Smash Bros."
+    },
+    "0x1919000000090002": {
+      "name": "Pikachu",
+      "series": "Super Smash Bros."
+    },
+    "0x1927000000260002": {
+      "name": "Jigglypuff",
+      "series": "Super Smash Bros."
+    },
+    "0x19960000023d0002": {
+      "name": "Mewtwo",
+      "series": "Super Smash Bros."
+    },
+    "0x19ac000003850002": {
+      "name": "Pichu",
+      "series": "Super Smash Bros."
+    },
+    "0x1ac0000000110002": {
+      "name": "Lucario",
+      "series": "Super Smash Bros."
+    },
+    "0x1b92000000250002": {
+      "name": "Greninja",
+      "series": "Super Smash Bros."
+    },
+    "0x1bd7000003860002": {
+      "name": "Incineroar",
+      "series": "Super Smash Bros."
+    },
+    "0x1d01000003750d02": {
+      "name": "Detective Pikachu",
+      "series": "Detective Pikachu"
+    },
+    "0x1d40000003870002": {
+      "name": "Pokemon Trainer",
+      "series": "Super Smash Bros."
+    },
+    "0x1f000000000a0002": {
+      "name": "Kirby",
+      "series": "Super Smash Bros."
+    },
+    "0x1f00000002540c02": {
+      "name": "Kirby",
+      "series": "Kirby"
+    },
+    "0x1f01000000270002": {
+      "name": "Meta Knight",
+      "series": "Super Smash Bros."
+    },
+    "0x1f01000002550c02": {
+      "name": "Meta Knight",
+      "series": "Kirby"
+    },
+    "0x1f02000000280002": {
+      "name": "King Dedede",
+      "series": "Super Smash Bros."
+    },
+    "0x1f02000002560c02": {
+      "name": "King Dedede",
+      "series": "Kirby"
+    },
+    "0x1f03000002570c02": {
+      "name": "Waddle Dee",
+      "series": "Kirby"
+    },
+    "0x1f400000035e1002": {
+      "name": "Qbby",
+      "series": "BoxBoy!"
+    },
+    "0x21000000000b0002": {
+      "name": "Marth",
+      "series": "Super Smash Bros."
+    },
+    "0x2101000000180002": {
+      "name": "Ike",
+      "series": "Super Smash Bros."
+    },
+    "0x2102000000290002": {
+      "name": "Lucina",
+      "series": "Super Smash Bros."
+    },
+    "0x21030000002a0002": {
+      "name": "Robin",
+      "series": "Super Smash Bros."
+    },
+    "0x2104000002520002": {
+      "name": "Roy",
+      "series": "Super Smash Bros."
+    },
+    "0x21050000025a0002": {
+      "name": "Corrin",
+      "series": "Super Smash Bros."
+    },
+    "0x2105010003630002": {
+      "name": "Corrin - Player 2",
+      "series": "Super Smash Bros."
+    },
+    "0x2106000003601202": {
+      "name": "Alm",
+      "series": "Fire Emblem"
+    },
+    "0x2107000003611202": {
+      "name": "Celica",
+      "series": "Fire Emblem"
+    },
+    "0x21080000036f1202": {
+      "name": "Chrom",
+      "series": "Fire Emblem"
+    },
+    "0x2108000003880002": {
+      "name": "Chrom",
+      "series": "Super Smash Bros."
+    },
+    "0x2109000003701202": {
+      "name": "Tiki",
+      "series": "Fire Emblem"
+    },
+    "0x210b000003a50002": {
+      "name": "Byleth",
+      "series": "Super Smash Bros."
+    },
+    "0x22400000002b0002": {
+      "name": "Shulk",
+      "series": "Super Smash Bros."
+    },
+    "0x2241000000000002": {
+      "name": "Pyra",
+      "series": "Super Smash Bros.",
+      "official": "0x22410000041e0002"
+    },
+    "0x2242000000000002": {
+      "name": "Mythra",
+      "series": "Super Smash Bros.",
+      "official": "0x22420000041f0002"
+    },
+    "0x22800000002c0002": {
+      "name": "Ness",
+      "series": "Super Smash Bros."
+    },
+    "0x2281000002510002": {
+      "name": "Lucas",
+      "series": "Super Smash Bros."
+    },
+    "0x22c00000003a0202": {
+      "name": "Chibi Robo",
+      "series": "Chibi-Robo"
+    },
+    "0x3200000000300002": {
+      "name": "Sonic",
+      "series": "Super Smash Bros."
+    },
+    "0x32400000025b0002": {
+      "name": "Bayonetta",
+      "series": "Super Smash Bros."
+    },
+    "0x3240010003640002": {
+      "name": "Bayonetta - Player 2",
+      "series": "Super Smash Bros."
+    },
+    "0x3340000000320002": {
+      "name": "Pac-Man",
+      "series": "Super Smash Bros."
+    },
+    "0x3380000003781402": {
+      "name": "Solaire of Astora",
+      "series": "Dark Souls"
+    },
+    "0x33c0000004200002": {
+      "name": "Kazuya",
+      "series": "Super Smash Bros."
+    },
+    "0x3480000000310002": {
+      "name": "Mega Man",
+      "series": "Super Smash Bros."
+    },
+    "0x3480000002580002": {
+      "name": "Mega Man - Gold Edition",
+      "series": "Super Smash Bros."
+    },
+    "0x3480000003791502": {
+      "name": "Mega Man",
+      "series": "Mega Man"
+    },
+    "0x34c0000002530002": {
+      "name": "Ryu",
+      "series": "Super Smash Bros."
+    },
+    "0x34c1000003890002": {
+      "name": "Ken",
+      "series": "Super Smash Bros."
+    },
+    "0x3500010002e10f02": {
+      "name": "One-Eyed Rathalos and Rider - Male",
+      "series": "Monster Hunter Stories"
+    },
+    "0x3500020002e20f02": {
+      "name": "One-Eyed Rathalos and Rider - Female",
+      "series": "Monster Hunter Stories"
+    },
+    "0x3501000002e30f02": {
+      "name": "Nabiru",
+      "series": "Monster Hunter Stories"
+    },
+    "0x3502010002e40f02": {
+      "name": "Rathian and Cheval",
+      "series": "Monster Hunter Stories"
+    },
+    "0x3503010002e50f02": {
+      "name": "Barioth and Ayuria",
+      "series": "Monster Hunter Stories"
+    },
+    "0x3504010002e60f02": {
+      "name": "Qurupeco and Dan",
+      "series": "Monster Hunter Stories"
+    },
+    "0x35050000040c0f02": {
+      "name": "Razewing Ratha",
+      "series": "Monster Hunter Stories"
+    },
+    "0x35060000040d0f02": {
+      "name": "Ena",
+      "series": "Monster Hunter Stories"
+    },
+    "0x35070000040e0f02": {
+      "name": "Tsukino",
+      "series": "Monster Hunter Stories"
+    },
+    "0x35080000040f1802": {
+      "name": "Magnamalo",
+      "series": "Monster Hunter Rise"
+    },
+    "0x3509000004101802": {
+      "name": "Palico",
+      "series": "Monster Hunter Rise"
+    },
+    "0x35090100042b1802": {
+      "name": "Palico",
+      "series": "Monster Hunter Rise"
+    },
+    "0x350a000004111802": {
+      "name": "Palamute",
+      "series": "Monster Hunter Rise"
+    },
+    "0x350a0100042c1802": {
+      "name": "Palamute",
+      "series": "Monster Hunter Rise"
+    },
+    "0x350b0000042d1802": {
+      "name": "Malzeno",
+      "series": "Monster Hunter Rise"
+    },
+    "0x35c0000002500a02": {
+      "name": "Shovel Knight",
+      "series": "Shovel Knight"
+    },
+    "0x35c0000003920a02": {
+      "name": "Shovel Knight - Gold Edition",
+      "series": "Shovel Knight"
+    },
+    "0x35c10000036c0a02": {
+      "name": "Plague Knight",
+      "series": "Shovel Knight"
+    },
+    "0x35c20000036d0a02": {
+      "name": "Specter Knight",
+      "series": "Shovel Knight"
+    },
+    "0x35c30000036e0a02": {
+      "name": "King Knight",
+      "series": "Shovel Knight"
+    },
+    "0x3600000002590002": {
+      "name": "Cloud",
+      "series": "Super Smash Bros."
+    },
+    "0x3600010003620002": {
+      "name": "Cloud - Player 2",
+      "series": "Super Smash Bros."
+    },
+    "0x3601000004210002": {
+      "name": "Sephiroth",
+      "series": "Super Smash Bros."
+    },
+    "0x3640000003a20002": {
+      "name": "Hero",
+      "series": "Super Smash Bros."
+    },
+    "0x3740000103741402": {
+      "name": "Super Mario Cereal",
+      "series": "Mario"
+    },
+    "0x37800000038a0002": {
+      "name": "Snake",
+      "series": "Super Smash Bros."
+    },
+    "0x37c00000038b0002": {
+      "name": "Simon",
+      "series": "Super Smash Bros."
+    },
+    "0x37c10000038c0002": {
+      "name": "Richter",
+      "series": "Super Smash Bros."
+    },
+    "0x3800000103931702": {
+      "name": "Pawapuro",
+      "series": "Jikkyou Powerful Pro Baseball"
+    },
+    "0x3801000103941702": {
+      "name": "Ikari",
+      "series": "Jikkyou Powerful Pro Baseball"
+    },
+    "0x3802000103951702": {
+      "name": "Yabe",
+      "series": "Jikkyou Powerful Pro Baseball"
+    },
+    "0x3803000103961702": {
+      "name": "Hayakawa",
+      "series": "Jikkyou Powerful Pro Baseball"
+    },
+    "0x3804000103971702": {
+      "name": "Ganda",
+      "series": "Jikkyou Powerful Pro Baseball"
+    },
+    "0x3805000103981702": {
+      "name": "Daijobu",
+      "series": "Jikkyou Powerful Pro Baseball"
+    },
+    "0x3840000104241902": {
+      "name": "Yuga Ohdo",
+      "series": "Yu-Gi-Oh!"
+    },
+    "0x3841000104251902": {
+      "name": "Tatsuhisa “Luke” Kamijō",
+      "series": "Yu-Gi-Oh!"
+    },
+    "0x3842000104261902": {
+      "name": "Gakuto Sōgetsu",
+      "series": "Yu-Gi-Oh!"
+    },
+    "0x3843000104271902": {
+      "name": "Romin Kirishima",
+      "series": "Yu-Gi-Oh!"
+    },
+    "0x3844000104281902": {
+      "name": "Roa Kirishima",
+      "series": "Yu-Gi-Oh!"
+    },
+    "0x3845000104291902": {
+      "name": "Nail Saionji",
+      "series": "Yu-Gi-Oh!"
+    },
+    "0x38460001042a1902": {
+      "name": "Asana Mutsuba",
+      "series": "Yu-Gi-Oh!"
+    },
+    "0x38c0000003911602": {
+      "name": "Loot Goblin",
+      "series": "Diablo"
+    },
+    "0x3a00000003a10002": {
+      "name": "Joker",
+      "series": "Super Smash Bros."
+    },
+    "0x3b40000003a30002": {
+      "name": "Banjo & Kazooie",
+      "series": "Super Smash Bros."
+    },
+    "0x3c80000003a40002": {
+      "name": "Terry",
+      "series": "Super Smash Bros."
+    },
+    "0x3dc0000004220002": {
+      "name": "Steve",
+      "series": "Super Smash Bros."
+    },
+    "0x3dc1000004230002": {
+      "name": "Alex",
+      "series": "Super Smash Bros."
+    }
+  }
+}

@@ -1,0 +1,880 @@
+{
+  "version": 1,
+  "sources": {
+    "totk": "Polygon, \"All Zelda: Tears of the Kingdom amiibo rewards and unlocks list\"",
+    "botw": "Pocket Tactics and IGN Breath of the Wild amiibo guides"
+  },
+  "terms_es": {
+    "Ancient Arrows": "Flechas ancestrales",
+    "Ancient Blades": "Hojas ancestrales",
+    "Ancient Cores": "Núcleos ancestrales",
+    "Ancient-Sheikah Fabric": "Tela de los antiguos sheikah",
+    "Arrows and barrels with materials inside": "Flechas y barriles con materiales dentro",
+    "Arrows and fish": "Flechas y pescado",
+    "Arrows and meat": "Flechas y carne",
+    "Arrows and mushrooms": "Flechas y hongos",
+    "Arrows x5": "Flechas x5",
+    "Arrows, fruit, and vegetation": "Flechas, fruta y vegetación",
+    "Arrows, herbs, and vegetation": "Flechas, hierbas y vegetación",
+    "Awakening Armor": "Armadura del Despertar",
+    "Biggoron Sword": "Espada de Biggoron",
+    "Biggoron's Sword": "Espada de Biggoron",
+    "Boko weapons": "Armas bokoblin",
+    "Bokoblin Fabric": "Tela de bokoblin",
+    "Bokoblin guts and meat": "Vísceras y carne de bokoblin",
+    "Bokoblin guts, meat, gemstones": "Vísceras y carne de bokoblin, piedras preciosas",
+    "Boomerang": "Bumerán",
+    "Bows": "Arcos",
+    "Bygone-Royal Fabric": "Tela de la realeza de antaño",
+    "Cap of Time": "Gorro del Tiempo",
+    "Cap of Twilight": "Gorro del Crepúsculo",
+    "Cap of the Hero": "Gorro del Héroe",
+    "Cap of the Sky": "Gorro del Cielo",
+    "Cap of the Wind": "Gorro del Viento",
+    "Champion's Leathers Fabric": "Tela de la ropa de campeón",
+    "Cobble Crusher": "Machacador de rocas",
+    "Demon King Fabric": "Tela del Rey Demonio",
+    "Diamond": "Diamante",
+    "Dusk Bow": "Arco del ocaso",
+    "Dusk Claymore": "Espadón del ocaso",
+    "Edge of Duality": "Filo de la dualidad",
+    "Egg Fabric": "Tela del huevo",
+    "Eightfold Blade": "Hoja óctuple",
+    "Eightfold Longblade": "Espada larga óctuple",
+    "Epona": "Epona",
+    "Falcon Bow": "Arco del halcón",
+    "Fierce Deity Armor": "Armadura de la Fiera Deidad",
+    "Fierce Deity Boots": "Botas de la Fiera Deidad",
+    "Fierce Deity Mask": "Máscara de la Fiera Deidad",
+    "Fierce Deity Sword": "Espada de la Fiera Deidad",
+    "Fish": "Pescado",
+    "Fruit, arrows": "Fruta, flechas",
+    "Gems": "Gemas",
+    "Gemstones": "Piedras preciosas",
+    "Gemstones and herbs": "Piedras preciosas y hierbas",
+    "Gemstones, herbs, flowers, and vegetables": "Piedras preciosas, hierbas, flores y verduras",
+    "Gerudo Claymore": "Espadón gerudo",
+    "Gerudo Scimitar": "Cimitarra gerudo",
+    "Gerudo Shield": "Escudo gerudo",
+    "Gerudo-Champion Fabric": "Tela de campeona gerudo",
+    "Gerudo-King Fabric": "Tela del rey gerudo",
+    "Gloom Sword": "Espada de la penumbra",
+    "Goddess Fabric": "Tela de la Diosa",
+    "Goddess Sword": "Espada de la Diosa",
+    "Golden Claymore": "Espadón dorado",
+    "Goron-Champion Fabric": "Tela de campeón goron",
+    "Guardian shields up to ++": "Escudos de guardián hasta ++",
+    "Guardian weapons up to ++": "Armas de guardián hasta ++",
+    "Hero Armor": "Armadura del Héroe",
+    "Hero's Shield": "Escudo del Héroe",
+    "Hylian-Hood Fabric": "Tela de la capucha hyliana",
+    "Hyrule-Princess Fabric": "Tela de la princesa de Hyrule",
+    "Iron boxes with arrows and other materials inside": "Cajas de hierro con flechas y otros materiales dentro",
+    "King of Red Lions Fabric": "Tela del Rey de los Leones Rojos",
+    "Knight's Bow": "Arco de caballero",
+    "Knight's Broadsword": "Espada ancha de caballero",
+    "Knight's Claymore": "Espadón de caballero",
+    "Knight's Shield": "Escudo de caballero",
+    "Lizalfos Tail": "Cola de lizalfos",
+    "Lon Lon Ranch Fabric": "Tela del Rancho Lon Lon",
+    "Lynel Guts": "Vísceras de lynel",
+    "Majora's Mask Fabric": "Tela de la Máscara de Majora",
+    "Meat": "Carne",
+    "Meat and fish": "Carne y pescado",
+    "Minerals and gemstones": "Minerales y piedras preciosas",
+    "Mirror of Twilight Fabric": "Tela del Espejo del Crepúsculo",
+    "Moblin Guts": "Vísceras de moblin",
+    "Moonlight Scimitar": "Cimitarra de luz de luna",
+    "Mushrooms": "Hongos",
+    "Phrenic Bow": "Arco frénico",
+    "Pixel Fabric": "Tela de píxeles",
+    "Princess Zelda Fabric": "Tela de la princesa Zelda",
+    "Princess of Twilight Fabric": "Tela de la princesa del Crepúsculo",
+    "Radiant Shield": "Escudo radiante",
+    "Raw meat": "Carne cruda",
+    "Raw meat, guts, and bombs": "Carne cruda, vísceras y bombas",
+    "Rito-Champion Fabric": "Tela de campeón rito",
+    "Royal Bow": "Arco real",
+    "Royal Broadsword": "Espada ancha real",
+    "Royal Claymore": "Espadón real",
+    "Royal Shield": "Escudo real",
+    "Rusty weapons": "Armas oxidadas",
+    "Sage of Fire Fabric": "Tela de la Sabia del Fuego",
+    "Sage of Lightning Fabric": "Tela de la Sabia del Rayo",
+    "Sage of Water Fabric": "Tela de la Sabia del Agua",
+    "Sage of the Wind Fabric": "Tela de la Sabia del Viento",
+    "Sea Breeze Boomerang": "Bumerán de la brisa marina",
+    "Sea Breeze Shield": "Escudo de la brisa marina",
+    "Sea-Breeze Boomerang": "Bumerán de la brisa marina",
+    "Serpentine Spear": "Lanza serpenteante",
+    "Sheik Fabric": "Tela de Sheik",
+    "Sheik's Mask": "Máscara de Sheik",
+    "Shield of the Mind's Eye": "Escudo del ojo de la mente",
+    "Silverscale Spear": "Lanza de escamas de plata",
+    "Sky Armor": "Armadura del Cielo",
+    "Soldier's Bow": "Arco de soldado",
+    "Soldier's Broadsword": "Espada ancha de soldado",
+    "Soldier's Claymore": "Espadón de soldado",
+    "Soldier's Shield": "Escudo de soldado",
+    "Soldier's Shield (once Epona is registered)": "Escudo de soldado (tras registrar a Epona)",
+    "Star Fragment": "Fragmento de estrella",
+    "Stone Smasher": "Machacador de piedra",
+    "Swallow Bow": "Arco de la golondrina",
+    "Sword": "Espada",
+    "Sword of the Hero": "Espada del Héroe",
+    "Sword of the Six Sages": "Espada de los Seis Sabios",
+    "Sword-Spirit Fabric": "Tela del espíritu de la espada",
+    "Time Armor": "Armadura del Tiempo",
+    "Traveler's Bow": "Arco de viajero",
+    "Traveler's Bridle": "Brida de viajero",
+    "Traveler's Claymore": "Espadón de viajero",
+    "Traveler's Saddle": "Montura de viajero",
+    "Traveler's Shield": "Escudo de viajero",
+    "Traveler's Sword": "Espada de viajero",
+    "Trousers of Time": "Pantalones del Tiempo",
+    "Trousers of Twilight": "Pantalones del Crepúsculo",
+    "Trousers of the Hero": "Pantalones del Héroe",
+    "Trousers of the Sky": "Pantalones del Cielo",
+    "Trousers of the Wind": "Pantalones del Viento",
+    "Tunic of Memories Fabric": "Tela de la túnica de los recuerdos",
+    "Tunic of Time": "Túnica del Tiempo",
+    "Tunic of Twilight": "Túnica del Crepúsculo",
+    "Tunic of the Hero": "Túnica del Héroe",
+    "Tunic of the Sky": "Túnica del Cielo",
+    "Tunic of the Wind": "Túnica del Viento",
+    "Twilight Armor": "Armadura del Crepúsculo",
+    "Twilight Bow": "Arco del Crepúsculo",
+    "Vah Medoh Divine Helm": "Casco divino de Vah Medoh",
+    "Vah Naboris Divine Helm": "Casco divino de Vah Naboris",
+    "Vah Rudania Divine Helm": "Casco divino de Vah Rudania",
+    "Vah Ruta Divine Helm": "Casco divino de Vah Ruta",
+    "White Sword of the Sky": "Espada blanca del Cielo",
+    "Wind Armor": "Armadura del Viento",
+    "Wolf Link companion": "Compañero Link lobo",
+    "Wooden boxes with materials inside": "Cajas de madera con materiales dentro",
+    "Zora Spear": "Lanza zora",
+    "Zora-Champion Fabric": "Tela de campeón zora"
+  },
+  "notes_es": {
+    "Ancient materials and gems.": "Materiales antiguos y gemas.",
+    "Arrows, rupees and Bokoblin guts.": "Flechas, rupias y vísceras de bokoblin.",
+    "Fish.": "Pescado.",
+    "Fruit and arrows.": "Fruta y flechas.",
+    "Fruit and mushrooms also scatter around the chest.": "También aparecen fruta y hongos alrededor del cofre.",
+    "Fruit and mushrooms.": "Fruta y hongos.",
+    "Generic loot in Breath of the Wild; no exclusive item.": "Botín genérico en Breath of the Wild; sin objeto exclusivo.",
+    "Mushrooms.": "Hongos.",
+    "No exclusive armor. Fish and meat.": "Sin armadura exclusiva. Pescado y carne.",
+    "No exclusive armor. Herbs and plants.": "Sin armadura exclusiva. Hierbas y plantas.",
+    "No exclusive armor. Meat.": "Sin armadura exclusiva. Carne.",
+    "Not compatible with Breath of the Wild.": "No es compatible con Breath of the Wild.",
+    "Plants and herbs.": "Plantas y hierbas.",
+    "Raw meat and Bokoblin guts.": "Carne cruda y vísceras de bokoblin.",
+    "Raw meat.": "Carne cruda.",
+    "Rock salt, flint and gems.": "Sal gema, pedernal y gemas.",
+    "Rupees and arrows.": "Rupias y flechas.",
+    "Same rewards as the Super Smash Bros. Link figure.": "Las mismas recompensas que la figura de Link de Super Smash Bros.",
+    "Tears of the Kingdom figure: generic loot in Breath of the Wild.": "Figura de Tears of the Kingdom: botín genérico en Breath of the Wild.",
+    "Wolf Link fights alongside you; no chest.": "Link lobo lucha a tu lado; no hay cofre."
+  },
+  "botw": {
+    "default": {
+      "compatible": true,
+      "note": "Generic supply drop: 3-6 random ingredients scattered around you. No chest."
+    },
+    "entries": {
+      "0x0100000000040002": {
+        "exclusive": [
+          "Epona",
+          "Cap of Twilight",
+          "Tunic of Twilight",
+          "Trousers of Twilight"
+        ],
+        "drops": [
+          "Knight's Broadsword",
+          "Soldier's Broadsword",
+          "Traveler's Sword",
+          "Knight's Shield",
+          "Soldier's Shield",
+          "Traveler's Shield",
+          "Arrows x5"
+        ],
+        "note": "Fruit and mushrooms also scatter around the chest."
+      },
+      "0x01000000034b0902": {
+        "exclusive": [
+          "Cap of Time",
+          "Tunic of Time",
+          "Trousers of Time",
+          "Biggoron's Sword"
+        ],
+        "drops": [
+          "Royal Claymore",
+          "Knight's Claymore",
+          "Soldier's Claymore",
+          "Arrows x5"
+        ],
+        "note": "Raw meat."
+      },
+      "0x01000000034c0902": {
+        "exclusive": [
+          "Fierce Deity Mask",
+          "Fierce Deity Armor",
+          "Fierce Deity Boots",
+          "Fierce Deity Sword"
+        ],
+        "drops": [
+          "Knight's Broadsword",
+          "Arrows x5"
+        ],
+        "note": "Mushrooms."
+      },
+      "0x01000000034d0902": {
+        "exclusive": [
+          "Epona",
+          "Cap of Twilight",
+          "Tunic of Twilight",
+          "Trousers of Twilight"
+        ],
+        "drops": [
+          "Knight's Broadsword",
+          "Soldier's Shield",
+          "Arrows x5"
+        ],
+        "note": "Same rewards as the Super Smash Bros. Link figure."
+      },
+      "0x01000000034e0902": {
+        "exclusive": [
+          "Cap of the Sky",
+          "Tunic of the Sky",
+          "Trousers of the Sky",
+          "Goddess Sword"
+        ],
+        "drops": [
+          "Knight's Broadsword",
+          "Soldier's Broadsword",
+          "Arrows x5"
+        ],
+        "note": "Fruit and mushrooms."
+      },
+      "0x01000000034f0902": {
+        "exclusive": [
+          "Cap of the Hero",
+          "Tunic of the Hero",
+          "Trousers of the Hero",
+          "Sword"
+        ],
+        "drops": [
+          "Knight's Broadsword",
+          "Soldier's Broadsword",
+          "Traveler's Sword",
+          "Knight's Shield",
+          "Soldier's Shield",
+          "Traveler's Shield",
+          "Arrows x5"
+        ],
+        "note": "Rupees and arrows."
+      },
+      "0x0100000003530902": {
+        "exclusive": [],
+        "drops": [
+          "Falcon Bow",
+          "Royal Bow",
+          "Knight's Bow",
+          "Soldier's Bow",
+          "Traveler's Bow",
+          "Arrows x5"
+        ],
+        "note": "No exclusive armor. Fish and meat."
+      },
+      "0x0100000003540902": {
+        "exclusive": [
+          "Traveler's Bridle",
+          "Traveler's Saddle"
+        ],
+        "drops": [
+          "Moonlight Scimitar",
+          "Royal Broadsword",
+          "Knight's Broadsword",
+          "Soldier's Broadsword",
+          "Traveler's Sword",
+          "Arrows x5"
+        ],
+        "note": "Mushrooms."
+      },
+      "0x01000000037c0002": {
+        "exclusive": [],
+        "drops": [
+          "Soldier's Claymore",
+          "Royal Claymore",
+          "Arrows x5"
+        ],
+        "note": "No exclusive armor. Meat."
+      },
+      "0x0100000003990902": {
+        "exclusive": [],
+        "drops": [],
+        "note": "Generic loot in Breath of the Wild; no exclusive item."
+      },
+      "0x0100000004180902": {
+        "exclusive": [],
+        "drops": [],
+        "note": "Tears of the Kingdom figure: generic loot in Breath of the Wild."
+      },
+      "0x0100010000160002": {
+        "exclusive": [
+          "Cap of the Wind",
+          "Tunic of the Wind",
+          "Trousers of the Wind",
+          "Sea-Breeze Boomerang"
+        ],
+        "drops": [
+          "Boomerang",
+          "Knight's Broadsword",
+          "Soldier's Broadsword",
+          "Arrows x5"
+        ],
+        "note": "Fish."
+      },
+      "0x0100010003500902": {
+        "exclusive": [
+          "Cap of the Wind",
+          "Tunic of the Wind",
+          "Trousers of the Wind",
+          "Sea-Breeze Boomerang"
+        ],
+        "drops": [
+          "Boomerang",
+          "Knight's Broadsword",
+          "Soldier's Broadsword",
+          "Arrows x5"
+        ],
+        "note": "Fish."
+      },
+      "0x01010000000e0002": {
+        "exclusive": [
+          "Twilight Bow"
+        ],
+        "drops": [
+          "Royal Bow",
+          "Knight's Bow",
+          "Soldier's Bow",
+          "Traveler's Bow",
+          "Star Fragment",
+          "Gems"
+        ],
+        "note": "Plants and herbs."
+      },
+      "0x0101000003520902": {
+        "exclusive": [
+          "Hero's Shield"
+        ],
+        "drops": [
+          "Royal Shield",
+          "Knight's Shield",
+          "Soldier's Shield",
+          "Traveler's Shield",
+          "Star Fragment",
+          "Gems"
+        ],
+        "note": "Plants and herbs."
+      },
+      "0x0101000003560902": {
+        "exclusive": [],
+        "drops": [
+          "Royal Shield",
+          "Knight's Shield",
+          "Soldier's Shield",
+          "Traveler's Shield",
+          "Star Fragment",
+          "Gems"
+        ],
+        "note": "No exclusive armor. Herbs and plants."
+      },
+      "0x0101000004190902": {
+        "exclusive": [],
+        "drops": [],
+        "note": "Tears of the Kingdom figure: generic loot in Breath of the Wild."
+      },
+      "0x0101010000170002": {
+        "exclusive": [
+          "Sheik's Mask"
+        ],
+        "drops": [
+          "Eightfold Blade",
+          "Edge of Duality",
+          "Eightfold Longblade",
+          "Serpentine Spear",
+          "Phrenic Bow",
+          "Shield of the Mind's Eye",
+          "Arrows x5"
+        ],
+        "note": "Mushrooms."
+      },
+      "0x0101030004140902": {
+        "exclusive": [],
+        "drops": [],
+        "compatible": false,
+        "note": "Not compatible with Breath of the Wild."
+      },
+      "0x01020100001b0002": {
+        "exclusive": [
+          "Sword of the Six Sages"
+        ],
+        "drops": [
+          "Golden Claymore",
+          "Knight's Claymore",
+          "Soldier's Claymore",
+          "Traveler's Claymore",
+          "Star Fragment",
+          "Gems",
+          "Lynel Guts",
+          "Lizalfos Tail",
+          "Moblin Guts"
+        ],
+        "note": "Arrows, rupees and Bokoblin guts."
+      },
+      "0x01020100041a0902": {
+        "exclusive": [],
+        "drops": [],
+        "note": "Tears of the Kingdom figure: generic loot in Breath of the Wild."
+      },
+      "0x01030000024f0902": {
+        "exclusive": [
+          "Wolf Link companion"
+        ],
+        "drops": [
+          "Raw meat"
+        ],
+        "note": "Wolf Link fights alongside you; no chest."
+      },
+      "0x0105000003580902": {
+        "exclusive": [
+          "Vah Rudania Divine Helm"
+        ],
+        "drops": [
+          "Stone Smasher",
+          "Diamond"
+        ],
+        "note": "Rock salt, flint and gems."
+      },
+      "0x0106000003590902": {
+        "exclusive": [
+          "Vah Naboris Divine Helm"
+        ],
+        "drops": [
+          "Moonlight Scimitar",
+          "Radiant Shield",
+          "Diamond"
+        ],
+        "note": "Raw meat."
+      },
+      "0x01070000035a0902": {
+        "exclusive": [
+          "Vah Ruta Divine Helm"
+        ],
+        "drops": [
+          "Silverscale Spear",
+          "Diamond"
+        ],
+        "note": "Fish."
+      },
+      "0x01080000035b0902": {
+        "exclusive": [
+          "Vah Medoh Divine Helm"
+        ],
+        "drops": [
+          "Falcon Bow",
+          "Diamond"
+        ],
+        "note": "Fruit and arrows."
+      },
+      "0x0109000004a30902": {
+        "exclusive": [],
+        "drops": [],
+        "compatible": false,
+        "note": "Not compatible with Breath of the Wild."
+      },
+      "0x010a000004a40902": {
+        "exclusive": [],
+        "drops": [],
+        "compatible": false,
+        "note": "Not compatible with Breath of the Wild."
+      },
+      "0x010b000004a50902": {
+        "exclusive": [],
+        "drops": [],
+        "compatible": false,
+        "note": "Not compatible with Breath of the Wild."
+      },
+      "0x010c000004a60902": {
+        "exclusive": [],
+        "drops": [],
+        "compatible": false,
+        "note": "Not compatible with Breath of the Wild."
+      },
+      "0x0140000003550902": {
+        "exclusive": [],
+        "drops": [
+          "Guardian weapons up to ++",
+          "Guardian shields up to ++",
+          "Ancient Cores",
+          "Ancient Arrows",
+          "Rusty weapons"
+        ],
+        "note": "Ancient materials and gems."
+      },
+      "0x01410000035c0902": {
+        "exclusive": [],
+        "drops": [
+          "Boko weapons"
+        ],
+        "note": "Raw meat and Bokoblin guts."
+      }
+    }
+  },
+  "totk": {
+    "default": {
+      "compatible": false,
+      "note": "Not compatible with Tears of the Kingdom."
+    },
+    "entries": {
+      "0x0100000000040002": {
+        "reward": [
+          "Epona",
+          "Twilight Armor",
+          "Mirror of Twilight Fabric",
+          "Knight's Broadsword",
+          "Soldier's Shield (once Epona is registered)"
+        ],
+        "other": [
+          "Arrows, fruit, and vegetation"
+        ]
+      },
+      "0x01000000034b0902": {
+        "reward": [
+          "Lon Lon Ranch Fabric",
+          "Time Armor",
+          "Biggoron Sword",
+          "Soldier's Claymore"
+        ],
+        "other": [
+          "Arrows and meat"
+        ]
+      },
+      "0x01000000034c0902": {
+        "reward": [
+          "Majora's Mask Fabric",
+          "Fierce Deity Armor",
+          "Fierce Deity Sword",
+          "Knight's Broadsword"
+        ],
+        "other": [
+          "Mushrooms"
+        ]
+      },
+      "0x01000000034d0902": {
+        "reward": [
+          "Epona",
+          "Twilight Armor",
+          "Mirror of Twilight Fabric",
+          "Knight's Broadsword",
+          "Soldier's Shield (once Epona is registered)"
+        ],
+        "other": [
+          "Arrows, fruit, and vegetation"
+        ]
+      },
+      "0x01000000034e0902": {
+        "reward": [
+          "Sword-Spirit Fabric",
+          "Sky Armor",
+          "White Sword of the Sky",
+          "Knight's Broadsword",
+          "Knight's Shield",
+          "Soldier's Shield"
+        ],
+        "other": [
+          "Wooden boxes with materials inside"
+        ]
+      },
+      "0x01000000034f0902": {
+        "reward": [
+          "Pixel Fabric",
+          "Hero Armor",
+          "Sword of the Hero",
+          "Knight's Broadsword",
+          "Soldier's Shield",
+          "Knight's Shield"
+        ],
+        "other": [
+          "Arrows and barrels with materials inside"
+        ]
+      },
+      "0x0100000003530902": {
+        "reward": [
+          "Tunic of Memories Fabric",
+          "Bows",
+          "Ancient Blades"
+        ],
+        "other": [
+          "Meat and fish"
+        ]
+      },
+      "0x0100000003540902": {
+        "reward": [
+          "Hylian-Hood Fabric",
+          "Soldier's Broadsword"
+        ],
+        "other": [
+          "Mushrooms"
+        ]
+      },
+      "0x01000000037c0002": {
+        "reward": [
+          "Lon Lon Ranch Fabric",
+          "Time Armor",
+          "Biggoron Sword",
+          "Soldier's Claymore"
+        ],
+        "other": [
+          "Arrows and meat"
+        ]
+      },
+      "0x0100000003990902": {
+        "reward": [
+          "Egg Fabric",
+          "Awakening Armor",
+          "Soldier's Broadsword"
+        ],
+        "other": [
+          "Arrows and barrels with materials inside"
+        ]
+      },
+      "0x0100000004180902": {
+        "reward": [
+          "Champion's Leathers Fabric",
+          "Knight's Broadsword"
+        ],
+        "other": [
+          "Mushrooms"
+        ]
+      },
+      "0x0100010000160002": {
+        "reward": [
+          "King of Red Lions Fabric",
+          "Wind Armor",
+          "Sea Breeze Shield",
+          "Sea Breeze Boomerang",
+          "Boomerang",
+          "Knight's Broadsword"
+        ],
+        "other": [
+          "Arrows and fish"
+        ]
+      },
+      "0x0100010003500902": {
+        "reward": [
+          "King of Red Lions Fabric",
+          "Wind Armor",
+          "Sea Breeze Shield",
+          "Sea Breeze Boomerang",
+          "Boomerang",
+          "Knight's Broadsword"
+        ],
+        "other": [
+          "Arrows and fish"
+        ]
+      },
+      "0x01010000000e0002": {
+        "reward": [
+          "Princess of Twilight Fabric",
+          "Dusk Bow",
+          "Soldier's Bow",
+          "Knight's Bow"
+        ],
+        "other": [
+          "Gemstones and herbs"
+        ]
+      },
+      "0x0101000003520902": {
+        "reward": [
+          "Bygone-Royal Fabric",
+          "Sea Breeze Shield",
+          "Soldier's Shield",
+          "Knight's Shield"
+        ],
+        "other": [
+          "Gemstones and herbs"
+        ]
+      },
+      "0x0101000003560902": {
+        "reward": [
+          "Hyrule-Princess Fabric",
+          "Knight's Shield",
+          "Soldier's Shield"
+        ],
+        "other": [
+          "Gemstones and herbs"
+        ]
+      },
+      "0x0101000004190902": {
+        "reward": [
+          "Princess Zelda Fabric",
+          "Soldier's Broadsword"
+        ],
+        "other": [
+          "Gemstones, herbs, flowers, and vegetables"
+        ]
+      },
+      "0x0101010000170002": {
+        "reward": [
+          "Sheik Fabric",
+          "Sheik's Mask",
+          "Eightfold Blade",
+          "Shield of the Mind's Eye",
+          "Phrenic Bow"
+        ],
+        "other": [
+          "Arrows and mushrooms"
+        ]
+      },
+      "0x0101030004140902": {
+        "reward": [
+          "Goddess Fabric",
+          "Soldier's Bow",
+          "Knight's Bow"
+        ],
+        "other": [
+          "Gemstones and herbs"
+        ]
+      },
+      "0x01020100001b0002": {
+        "reward": [
+          "Demon King Fabric",
+          "Dusk Claymore",
+          "Gerudo Claymore"
+        ],
+        "other": [
+          "Bokoblin guts, meat, gemstones"
+        ]
+      },
+      "0x01020100041a0902": {
+        "reward": [
+          "Gerudo-King Fabric",
+          "Royal Broadsword",
+          "Gloom Sword"
+        ],
+        "other": [
+          "Raw meat, guts, and bombs"
+        ]
+      },
+      "0x01030000024f0902": {
+        "reward": [
+          "Mirror of Twilight Fabric"
+        ],
+        "other": [
+          "Meat"
+        ]
+      },
+      "0x0105000003580902": {
+        "reward": [
+          "Goron-Champion Fabric",
+          "Vah Rudania Divine Helm",
+          "Cobble Crusher"
+        ],
+        "other": [
+          "Minerals and gemstones"
+        ]
+      },
+      "0x0106000003590902": {
+        "reward": [
+          "Gerudo-Champion Fabric",
+          "Vah Naboris Divine Helm",
+          "Gerudo Scimitar"
+        ],
+        "other": [
+          "Meat"
+        ]
+      },
+      "0x01070000035a0902": {
+        "reward": [
+          "Zora-Champion Fabric",
+          "Vah Ruta Divine Helm",
+          "Zora Spear"
+        ],
+        "other": [
+          "Fish"
+        ]
+      },
+      "0x01080000035b0902": {
+        "reward": [
+          "Rito-Champion Fabric",
+          "Vah Medoh Divine Helm",
+          "Falcon Bow",
+          "Swallow Bow"
+        ],
+        "other": [
+          "Arrows, herbs, and vegetation"
+        ]
+      },
+      "0x0109000004a30902": {
+        "reward": [
+          "Sage of Lightning Fabric",
+          "Gerudo Scimitar",
+          "Gerudo Shield"
+        ],
+        "other": [
+          "Raw meat"
+        ]
+      },
+      "0x010a000004a40902": {
+        "reward": [
+          "Sage of Water Fabric",
+          "Zora Spear"
+        ],
+        "other": [
+          "Fish"
+        ]
+      },
+      "0x010b000004a50902": {
+        "reward": [
+          "Sage of the Wind Fabric",
+          "Swallow Bow",
+          "Falcon Bow"
+        ],
+        "other": [
+          "Fruit, arrows"
+        ]
+      },
+      "0x010c000004a60902": {
+        "reward": [
+          "Sage of Fire Fabric",
+          "Cobble Crusher"
+        ],
+        "other": [
+          "Gemstones"
+        ]
+      },
+      "0x0140000003550902": {
+        "reward": [
+          "Ancient-Sheikah Fabric",
+          "Rusty weapons",
+          "Ancient Blades"
+        ],
+        "other": [
+          "Iron boxes with arrows and other materials inside"
+        ]
+      },
+      "0x01410000035c0902": {
+        "reward": [
+          "Bokoblin Fabric",
+          "Boko weapons"
+        ],
+        "other": [
+          "Bokoblin guts and meat"
+        ]
+      }
+    }
+  }
+}

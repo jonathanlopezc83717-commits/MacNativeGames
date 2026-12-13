@@ -48,6 +48,10 @@ int fps_overlay_toggle_hints(void) {
     while (!atomic_compare_exchange_weak_explicit(&g_hud_mode, &mode, next, memory_order_relaxed, memory_order_relaxed));
     return next;
 }
+void fps_overlay_set_hud_mode(int mode) {
+    if (mode < HUD_MODE_OFF || mode > HUD_MODE_MINIMAL) return;   /* only 0..2: a bad stored value keeps the current mode */
+    atomic_store_explicit(&g_hud_mode, mode, memory_order_relaxed);
+}
 
 int fps_overlay_enabled(void) {
     static int on = -1;

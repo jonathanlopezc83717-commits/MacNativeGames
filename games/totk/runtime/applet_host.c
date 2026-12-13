@@ -104,6 +104,7 @@ static void nfp_load_dump(void) {
     fprintf(stderr, "[totk] amiibo: %s%s\n", path, random_uuid ? " (random UUID)" : "");
 }
 void runtime_amiibo_set_path(const char *path) { setting_write("amiibo.txt", path, "amiibo path"); }
+void runtime_amiibo_present(void);
 static unsigned nfp_initialize(void) { nfp_state = 1; nfp_dev = 0; nfp_load_dump(); return 0; }
 static unsigned nfp_finalize(void) {
     nfp_state = 0; nfp_dev = 0;
@@ -140,19 +141,39 @@ static unsigned nfp_attach_deactivate(void *event, const void *h) {
     return 0;
 }
 static unsigned nfp_get_npad_id(uint32_t *out, const void *h) { (void)h; if (out) *out = 0; return 0; }   /* Player 1 */
+/* The rune's scan can ask the player which figure to present: a front end that shows a picker at that moment (the iPad,
+   ios/Sources/amiibo_ios.m) defines runtime_amiibo_detection_started to open it and return 1; the scan then waits as
+   for a tag not yet on the reader, until runtime_amiibo_present (the player picked a card) or StopDetection (the game
+   cancelled). The Mac keeps this weak default: amiibo.txt as picked beforehand with key 8. */
+__attribute__((weak)) int runtime_amiibo_detection_started(void) { return 0; }
+static pthread_mutex_t nfp_lock = PTHREAD_MUTEX_INITIALIZER;   /* nfp_dev between the game thread and the picker */
 static unsigned nfp_start_detection(const void *h) {
     (void)h;
-    nfp_load_dump();
-    if (nfp_dump_ok) {
-        nfp_dev = 2;   /* TagFound */
-        if (nfp_ev_activate) hle_signal_system_event(nfp_ev_activate);
-    } else nfp_dev = 1;   /* SearchingForTag: the game waits, as for a tag that has not arrived yet */
+    pthread_mutex_lock(&nfp_lock);
+    nfp_dev = 1;   /* SearchingForTag: the game waits, as for a tag that has not arrived yet */
+    pthread_mutex_unlock(&nfp_lock);
+    if (runtime_amiibo_detection_started()) { fprintf(stderr, "[totk] amiibo: scan started, waiting for the picker\n"); return 0; }
+    runtime_amiibo_present();
     return 0;
+}
+/* Present amiibo.txt's dump to a scan that is waiting for a tag (from the picker; and StartDetection itself). */
+void runtime_amiibo_present(void) {
+    pthread_mutex_lock(&nfp_lock);
+    if (nfp_dev == 1) {
+        nfp_load_dump();
+        if (nfp_dump_ok) {
+            nfp_dev = 2;   /* TagFound */
+            if (nfp_ev_activate) hle_signal_system_event(nfp_ev_activate);
+        }
+    }
+    pthread_mutex_unlock(&nfp_lock);
 }
 static unsigned nfp_stop_detection(const void *h) {
     (void)h;
+    pthread_mutex_lock(&nfp_lock);
     if (nfp_ev_deactivate) hle_signal_system_event(nfp_ev_deactivate);
     nfp_dev = 0;   /* Initialized */
+    pthread_mutex_unlock(&nfp_lock);
     return 0;
 }
 static unsigned nfp_mount(const void *h, unsigned model, unsigned target) { (void)h; (void)model; (void)target; nfp_dev = 4; return 0; }

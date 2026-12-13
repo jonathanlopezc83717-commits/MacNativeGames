@@ -1,0 +1,48 @@
+[
+  {
+    "type": "brightnessDown",
+    "width": 28,
+    "bordered": false,
+    "align": "left"
+  },
+  {
+    "type": "brightnessUp",
+    "width": 28,
+    "align": "left",
+    "bordered": false
+  },
+  {
+    "type": "volumeDown",
+    "align": "right",
+    "width": 36,
+    "bordered": false
+  },
+  {
+    "type": "volumeUp",
+    "bordered": false,
+    "align": "right",
+    "width": 36
+  },
+  {
+    "type": "illuminationDown",
+    "align": "left",
+    "width": 40,
+    "bordered": false
+  },
+  {
+    "type": "illuminationUp",
+    "align": "left",
+    "width": 40,
+    "bordered": false
+  },
+  {
+    "type": "play",
+    "align": "right",
+    "width": 72
+  },
+  {
+    "type": "cpu",
+    "align": "right",
+    "width": 80
+  }
+]
